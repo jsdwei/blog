@@ -1,8 +1,0 @@
-baseURL = "https://jsdwei.github.io/blog/"
-title = "我的博客"
-theme = "PaperMod"
-locale = "zh-CN"
-
-[author]
-  name = "大树"
-
