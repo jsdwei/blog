@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>我的博客</title>
+    <link>http://localhost:1313/</link>
+    <description>Recent content on 我的博客</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Fri, 04 Dec 2026 16:53:07 +0800</lastBuildDate>
+    <atom:link href="http://localhost:1313/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>第一篇</title>
+      <link>http://localhost:1313/posts/%E7%AC%AC%E4%B8%80%E7%AF%87/</link>
+      <pubDate>Fri, 04 Dec 2026 16:53:07 +0800</pubDate>
+      <guid>http://localhost:1313/posts/%E7%AC%AC%E4%B8%80%E7%AF%87/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>My First Post</title>
+      <link>http://localhost:1313/posts/first/</link>
+      <pubDate>Fri, 04 Dec 2026 14:21:01 +0800</pubDate>
+      <guid>http://localhost:1313/posts/first/</guid>
+      <description>&lt;p&gt;debian上用sftp连接远程服务器
+在文件软件上方地址栏输入：
+sftp://用户名@你的服务器IP:22 ,例如：sftp://root@192.168.31.11:22&lt;/p&gt;
+&lt;p&gt;![[debian上用sftp连接远程服务器-1794745672079.png]]
+然后弹出窗口，输入密码，点解锁即可
+![[debian上用sftp连接远程服务器-1794745630664.png]]
+解锁后就打开了
+![[debian上用sftp连接远程服务器-1794745891952.png]]&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

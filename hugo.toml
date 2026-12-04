@@ -1,0 +1,8 @@
+baseURL = "http://example.org/"
+title = "我的博客"
+theme = "PaperMod"
+locale = "zh-CN"
+
+[author]
+  name = "你的名字"
+
