@@ -1,6 +1,6 @@
 +++
 date = '2026-12-04T14:21:01+08:00'
-draft = true
+draft = false 
 title = 'My First Post'
 +++
 debian上用sftp连接远程服务器
