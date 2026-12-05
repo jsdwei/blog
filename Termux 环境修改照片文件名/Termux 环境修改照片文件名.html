@@ -1,239 +1,140 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html lang="zh-CN">
 <head>
-  <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.14" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>Termux 环境修改照片文件名</title>
-  <style>
-    /* Default styles provided by pandoc.
-    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-    */
-    span.smallcaps{font-variant: small-caps;}
-    em, em em em, em em em em em {
-      font-style: italic;
-    }
-    em em, em em em em {
-      font-style: normal;
-    }
-    div.columns{display: flex; gap: 1.5em;}
-    div.column{flex: auto;}
-    @media screen {
-    div.columns{gap: min(4vw, 1.5em);}
-    div.column{overflow-x: auto;}
-    }
-    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
-    /* The extra [class] is a hack that increases specificity enough to
-       override a similar rule in reveal.js */
-    ul.task-list[class]{list-style: none;}
-    ul.task-list li input[type="checkbox"] {
-      font-size: inherit;
-      width: 0.8em;
-      margin: 0 0.8em 0.2em -1.6em;
-      vertical-align: middle;
-    }
-    /* CSS for syntax highlighting */
-    html { -webkit-text-size-adjust: 100%; }
-    pre > code.sourceCode { white-space: pre; position: relative; }
-    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-    pre > code.sourceCode > span:empty { height: 1.2em; }
-    .sourceCode { overflow: visible; }
-    code.sourceCode > span { color: inherit; text-decoration: inherit; }
-    div.sourceCode { margin: 1em 0; }
-    pre.sourceCode { margin: 0; }
-    @media screen {
-    div.sourceCode { overflow: auto; }
-    }
-    @media print {
-    pre > code.sourceCode { white-space: pre-wrap; }
-    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-    }
-    pre.numberSource code
-      { counter-reset: source-line 0; }
-    pre.numberSource code > span
-      { position: relative; left: -4em; counter-increment: source-line; }
-    pre.numberSource code > span > a:first-child::before
-      { content: counter(source-line);
-        position: relative; left: -1em; text-align: right; vertical-align: baseline;
-        border: none; display: inline-block;
-        -webkit-touch-callout: none; -webkit-user-select: none;
-        -khtml-user-select: none; -moz-user-select: none;
-        -ms-user-select: none; user-select: none;
-        padding: 0 4px; width: 4em;
-        color: #aaaaaa;
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Termux 环境修改照片文件名</title>
+
+<style>
+  :root {
+    --text: #1f2328;
+    --muted: #59636e;
+    --bg: #ffffff;
+    --code-bg: #f6f8fa;
+    --border: #d0d7de;
+    --accent: #0969da;
+  }
+  * { box-sizing: border-box; }
+  body {
+    max-width: 920px; margin: 0 auto;
+    padding: 0 20px 60px;
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    color: var(--text); background: var(--bg); line-height: 1.75;
+  }
+  @media (max-width: 640px) { body { padding: 0 14px 48px; } }
+  h1.article-title {
+    font-size: 1.7em; font-weight: 800; color: #111;
+    margin: 0 0 0.3em 0; line-height: 1.3;
+  }
+  h2, h3, h4, h5 { line-height: 1.35; margin-top: 1.8em; }
+  h2 { font-size: 1.5em; border-bottom: 1px solid var(--border); padding-bottom: .3em; }
+  h3 { font-size: 1.3em; }
+  h4 { font-size: 1.15em; }
+  h5 { font-size: 1.05em; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  img { max-width: 100%; height: auto; border-radius: 8px; margin: 12px 0; display:block; }
+  p { margin: 1em 0; }
+  ul, ol { margin:1em 0; padding-left:2em; }
+  li { margin:0.3em 0; }
+  strong { font-weight: 700; }
+  em { font-style: italic; }
+  p code, li code {
+    font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+    background: var(--code-bg); padding: 0.15em 0.35em;
+    border-radius: 4px; font-size: 0.9em;
+  }
+  .article-meta-date { color: var(--muted); font-size: 0.92em; margin: 0 0 1.5em 0; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 1.6em 0; }
+  div.sourceCode { position: relative; max-width: 100%; }
+  pre {
+    position: relative; background: var(--code-bg); border: 1px solid var(--border);
+    border-radius: 10px; padding: 16px; margin: 1.2em 0;
+    max-width: 100%; overflow-x: auto; white-space: pre;
+  }
+  pre code { background: none; padding: 0; font-family: "JetBrains Mono", "Fira Code", Consolas, monospace; font-size: .88em; line-height: 1.6; white-space: pre !important; }
+  .copy-btn {
+    position: absolute; top: 10px; right: 10px;
+    font-size: 12px; line-height: 1; color: var(--muted);
+    background: #fff; border: 1px solid var(--border); border-radius: 6px;
+    padding: 6px 10px; cursor: pointer; z-index: 10; opacity: 1;
+  }
+  .copy-btn:hover { color: var(--accent); border-color: var(--accent); }
+  @media (max-width: 640px) { pre { padding: 12px; } .copy-btn { padding: 4px 7px; font-size: 11px; } }
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('div.sourceCode').forEach(function (wrap) {
+    var pre = wrap.querySelector('pre');
+    if(!pre) return;
+    var code = pre.querySelector('code');
+    if (!code) return;
+    var btn = document.createElement('button');
+    btn.className = 'copy-btn';
+    btn.textContent = '复制';
+    btn.addEventListener('click', function () {
+      var text = code.innerText;
+      function done() { btn.textContent = '已复制'; setTimeout(function(){ btn.textContent = '复制'; }, 1500); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+      } else { fallback(); }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta); done();
       }
-    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
-    div.sourceCode
-      {   }
-    @media screen {
-    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-    }
-    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
-    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
-    code span.at { color: #7d9029; } /* Attribute */
-    code span.bn { color: #40a070; } /* BaseN */
-    code span.bu { color: #008000; } /* BuiltIn */
-    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
-    code span.ch { color: #4070a0; } /* Char */
-    code span.cn { color: #880000; } /* Constant */
-    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
-    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
-    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
-    code span.dt { color: #902000; } /* DataType */
-    code span.dv { color: #40a070; } /* DecVal */
-    code span.er { color: #ff0000; font-weight: bold; } /* Error */
-    code span.ex { } /* Extension */
-    code span.fl { color: #40a070; } /* Float */
-    code span.fu { color: #06287e; } /* Function */
-    code span.im { color: #008000; font-weight: bold; } /* Import */
-    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
-    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
-    code span.op { color: #666666; } /* Operator */
-    code span.ot { color: #007020; } /* Other */
-    code span.pp { color: #bc7a00; } /* Preprocessor */
-    code span.sc { color: #4070a0; } /* SpecialChar */
-    code span.ss { color: #bb6688; } /* SpecialString */
-    code span.st { color: #4070a0; } /* String */
-    code span.va { color: #19177c; } /* Variable */
-    code span.vs { color: #4070a0; } /* VerbatimString */
-    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
-    @media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
-    }  </style>
-  
-  <style>
-    :root {
-      --text: #1f2328;
-      --muted: #59636e;
-      --bg: #ffffff;
-      --code-bg: #f6f8fa;
-      --border: #d0d7de;
-      --accent: #0969da;
-    }
-    * { box-sizing: border-box; }
-    body {
-      max-width: 920px !important; margin: 0 auto !important;
-      padding: 0 20px 60px !important;
-      font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
-      color: var(--text); background: var(--bg); line-height: 1.75;
-    }
-    @media (max-width: 640px) { body { padding: 0 14px 48px !important; } }
-    h1, h2, h3, h4 { line-height: 1.35; margin-top: 1.8em; }
-    h1 { font-size: 1.9em; border-bottom: 1px solid var(--border); padding-bottom: .3em; }
-    h2 { font-size: 1.45em; border-bottom: 1px solid var(--border); padding-bottom: .25em; }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    img { max-width: 100%; height: auto; border-radius: 8px; margin: 12px 0; display:block; }
-    blockquote { margin: 1em 0; padding: .4em 1em; color: var(--muted);
-      border-left: 4px solid var(--border); background: var(--code-bg); }
-    code {
-      font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
-      font-size: .9em; background: var(--code-bg); padding: .15em .35em; border-radius: 5px;
-    }
-    div.sourceCode {
-      position: relative;
-      max-width: 100%;
-    }
-    pre, pre.sourceCode {
-      position: relative; background: var(--code-bg); border: 1px solid var(--border);
-      border-radius: 10px; padding: 16px; margin: 1.2em 0;
-      max-width: 100%;
-      overflow-x: auto; white-space: pre;
-    }
-    pre code { background: none; padding: 0; font-size: .88em; line-height: 1.6; white-space: pre !important; }
-    .copy-btn {
-      position: absolute; top: 10px; right: 10px;
-      font-size: 12px; line-height: 1; color: var(--muted);
-      background: #fff; border: 1px solid var(--border); border-radius: 6px;
-      padding: 6px 10px; cursor: pointer; z-index: 10; opacity:1;
-    }
-    .copy-btn:hover { color: var(--accent); border-color: var(--accent); }
-    table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }
-    th, td { border: 1px solid var(--border); padding: 8px 12px; }
-  </style>
-  <script>
-  document.addEventListener('DOMContentLoaded', function () {
-    document.querySelectorAll('div.sourceCode').forEach(function (wrap) {
-      var pre = wrap.querySelector('pre');
-      if(!pre) return;
-      var code = pre.querySelector('code');
-      if (!code) return;
-      var btn = document.createElement('button');
-      btn.className = 'copy-btn';
-      btn.textContent = '复制';
-      btn.addEventListener('click', function () {
-        var text = code.innerText;
-        function done() { btn.textContent = '已复制'; setTimeout(function(){ btn.textContent = '复制'; }, 1500); }
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
-        } else { fallback(); }
-        function fallback() {
-          var ta = document.createElement('textarea');
-          ta.value = text; document.body.appendChild(ta); ta.select();
-          try { document.execCommand('copy'); } catch (e) {}
-          document.body.removeChild(ta); done();
-        }
-      });
-      wrap.appendChild(btn);
     });
+    wrap.appendChild(btn);
   });
-  </script>
+});
+</script>
+
 </head>
 <body>
-<p>不知道为啥，手机的Resize me Pro
-批量加了时间水印后新的文件名是几位数字，于是想找到一个方法批量重命名，按日期时间命名
-首先在termux 中用pkg install exiftool 命令安装exiftool
-然后用以下sh脚本批量改名，功能包括：递归修改子目录下文件，自动跳过已按日期时间格式命名的文件，自动跳过无exif文件。
-以下脚本由豆包提供</p>
-<div class="sourceCode" id="cb1"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">find</span> . <span class="at">-type</span> f <span class="dt">\(</span> <span class="at">-iname</span> <span class="st">&quot;*.jpg&quot;</span> <span class="at">-o</span> <span class="at">-iname</span> <span class="st">&quot;*.jpeg&quot;</span> <span class="at">-o</span> <span class="at">-iname</span> <span class="st">&quot;*.png&quot;</span> <span class="at">-o</span> <span class="at">-iname</span> <span class="st">&quot;*.heic&quot;</span> <span class="dt">\)</span> <span class="kw">|</span> <span class="cf">while</span> <span class="bu">read</span> <span class="va">img</span><span class="kw">;</span> <span class="cf">do</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="va">fname</span><span class="op">=</span><span class="va">$(</span><span class="fu">basename</span> <span class="st">&quot;</span><span class="va">$img</span><span class="st">&quot;</span><span class="va">)</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="co"># 跳过已按日期命名</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="kw">[[</span> <span class="st">&quot;</span><span class="va">$fname</span><span class="st">&quot;</span> <span class="ot">=~</span> <span class="pp">^</span><span class="op">[</span><span class="ss">0</span><span class="op">-</span><span class="ss">9</span><span class="op">]</span><span class="va">{</span><span class="dv">4</span><span class="va">}</span><span class="ss">-</span><span class="op">[</span><span class="ss">0</span><span class="op">-</span><span class="ss">9</span><span class="op">]</span><span class="va">{</span><span class="dv">2</span><span class="va">}</span><span class="ss">-</span><span class="op">[</span><span class="ss">0</span><span class="op">-</span><span class="ss">9</span><span class="op">]</span><span class="va">{</span><span class="dv">2</span><span class="va">}</span><span class="ss">_</span><span class="op">[</span><span class="ss">0</span><span class="op">-</span><span class="ss">9</span><span class="op">]</span><span class="va">{</span><span class="dv">2</span><span class="va">}</span><span class="ss">-</span><span class="op">[</span><span class="ss">0</span><span class="op">-</span><span class="ss">9</span><span class="op">]</span><span class="va">{</span><span class="dv">2</span><span class="va">}</span><span class="ss">-</span><span class="op">[</span><span class="ss">0</span><span class="op">-</span><span class="ss">9</span><span class="op">]</span><span class="va">{</span><span class="dv">2</span><span class="va">}</span> <span class="kw">]];</span> <span class="cf">then</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">echo</span> <span class="st">&quot;已跳过（已命名）：</span><span class="va">$img</span><span class="st">&quot;</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">continue</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="cf">fi</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="va">dt</span><span class="op">=</span><span class="va">$(</span><span class="ex">exiftool</span> <span class="at">-d</span> <span class="st">&quot;%Y-%m-%d_%H-%M-%S&quot;</span> <span class="at">-DateTimeOriginal</span> <span class="st">&quot;</span><span class="va">$img</span><span class="st">&quot;</span> <span class="dv">2</span><span class="op">&gt;</span>/dev/null <span class="kw">|</span> <span class="fu">awk</span> <span class="at">-F</span><span class="st">&#39;: &#39;</span> <span class="st">&#39;{print $2}&#39;</span><span class="va">)</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="bu">[</span> <span class="ot">-z</span> <span class="st">&quot;</span><span class="va">$dt</span><span class="st">&quot;</span> <span class="bu">]</span><span class="kw">;</span> <span class="cf">then</span></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="bu">echo</span> <span class="st">&quot;已跳过（无EXIF）：</span><span class="va">$img</span><span class="st">&quot;</span></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">continue</span></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  <span class="cf">fi</span></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  <span class="va">dir</span><span class="op">=</span><span class="va">$(</span><span class="fu">dirname</span> <span class="st">&quot;</span><span class="va">$img</span><span class="st">&quot;</span><span class="va">)</span></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  <span class="va">ext</span><span class="op">=</span><span class="st">&quot;</span><span class="va">${img</span><span class="op">##</span><span class="pp">*</span>.<span class="va">}</span><span class="st">&quot;</span></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  <span class="va">new</span><span class="op">=</span><span class="st">&quot;</span><span class="va">${dt}</span><span class="st">.</span><span class="va">${ext}</span><span class="st">&quot;</span></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>  <span class="va">i</span><span class="op">=</span>1</span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>  <span class="cf">while</span> <span class="bu">[</span> <span class="ot">-f</span> <span class="st">&quot;</span><span class="va">$dir</span><span class="st">/</span><span class="va">$new</span><span class="st">&quot;</span> <span class="bu">]</span><span class="kw">;</span> <span class="cf">do</span></span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    <span class="va">new</span><span class="op">=</span><span class="st">&quot;</span><span class="va">${dt}</span><span class="st">_</span><span class="va">${i}</span><span class="st">.</span><span class="va">${ext}</span><span class="st">&quot;</span></span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    <span class="kw">((</span><span class="va">i</span><span class="op">++</span><span class="kw">))</span></span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>  <span class="cf">done</span></span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mv</span> <span class="at">-n</span> <span class="st">&quot;</span><span class="va">$img</span><span class="st">&quot;</span> <span class="st">&quot;</span><span class="va">$dir</span><span class="st">/</span><span class="va">$new</span><span class="st">&quot;</span></span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>  <span class="bu">echo</span> <span class="st">&quot;重命名：</span><span class="va">$img</span><span class="st"> → </span><span class="va">$dir</span><span class="st">/</span><span class="va">$new</span><span class="st">&quot;</span></span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span></code></pre></div>
+<h1 class="article-title">Termux 环境修改照片文件名</h1>
+<div class="article-meta-date">📅 最后修改：2026-04-13</div>
+<hr>
+<p>created: 2026年4月13日星期一下午1点47分+08:00</p>
+<p>modified: 2026年4月13日星期一晚上8点57分+08:00</p>
+<hr>
+<p>不知道为啥，手机的Resize me Pro 批量加了时间水印后新的文件名是几位数字，于是想找到一个方法批量重命名，按日期时间命名</p>
+<p>首先在termux 中用pkg install exiftool 命令安装exiftool</p>
+<p>然后用以下sh脚本批量改名，功能包括：递归修改子目录下文件，自动跳过已按日期时间格式命名的文件，自动跳过无exif文件。</p>
+<p>以下脚本由豆包提供</p>
+
+
+<div class="sourceCode"><pre><code>find . -type f \( -iname &quot;*.jpg&quot; -o -iname &quot;*.jpeg&quot; -o -iname &quot;*.png&quot; -o -iname &quot;*.heic&quot; \) | while read img; do
+
+  fname=$(basename &quot;$img&quot;)
+
+  # 跳过已按日期命名
+  if [[ &quot;$fname&quot; =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}_[0-9]{2}-[0-9]{2}-[0-9]{2} ]]; then
+    echo &quot;已跳过（已命名）：$img&quot;
+    continue
+  fi
+
+  dt=$(exiftool -d &quot;%Y-%m-%d_%H-%M-%S&quot; -DateTimeOriginal &quot;$img&quot; 2&gt;/dev/null | awk -F': ' '{print $2}')
+
+  if [ -z &quot;$dt&quot; ]; then
+    echo &quot;已跳过（无EXIF）：$img&quot;
+    continue
+  fi
+
+  dir=$(dirname &quot;$img&quot;)
+  ext=&quot;${img##*.}&quot;
+  new=&quot;${dt}.${ext}&quot;
+
+  i=1
+  while [ -f &quot;$dir/$new&quot; ]; do
+    new=&quot;${dt}_${i}.${ext}&quot;
+    ((i++))
+  done
+
+  mv -n &quot;$img&quot; &quot;$dir/$new&quot;
+  echo &quot;重命名：$img → $dir/$new&quot;
+done</code></pre></div>
+
 <p><a href="rename_photo_by_exif.sh">rename_photo_by_exif.sh</a></p>
 </body>
 </html>

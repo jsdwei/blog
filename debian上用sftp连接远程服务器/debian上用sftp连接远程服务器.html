@@ -1,151 +1,113 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html lang="zh-CN">
 <head>
-  <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.14" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>debian上用sftp连接远程服务器</title>
-  <style>
-    /* Default styles provided by pandoc.
-    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-    */
-    span.smallcaps{font-variant: small-caps;}
-    em, em em em, em em em em em {
-      font-style: italic;
-    }
-    em em, em em em em {
-      font-style: normal;
-    }
-    div.columns{display: flex; gap: 1.5em;}
-    div.column{flex: auto;}
-    @media screen {
-    div.columns{gap: min(4vw, 1.5em);}
-    div.column{overflow-x: auto;}
-    }
-    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
-    /* The extra [class] is a hack that increases specificity enough to
-       override a similar rule in reveal.js */
-    ul.task-list[class]{list-style: none;}
-    ul.task-list li input[type="checkbox"] {
-      font-size: inherit;
-      width: 0.8em;
-      margin: 0 0.8em 0.2em -1.6em;
-      vertical-align: middle;
-    }
-    @media print {
-      html {
-        color-scheme: light only;
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>debian上用sftp连接远程服务器</title>
+
+<style>
+  :root {
+    --text: #1f2328;
+    --muted: #59636e;
+    --bg: #ffffff;
+    --code-bg: #f6f8fa;
+    --border: #d0d7de;
+    --accent: #0969da;
+  }
+  * { box-sizing: border-box; }
+  body {
+    max-width: 920px; margin: 0 auto;
+    padding: 0 20px 60px;
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    color: var(--text); background: var(--bg); line-height: 1.75;
+  }
+  @media (max-width: 640px) { body { padding: 0 14px 48px; } }
+  h1.article-title {
+    font-size: 1.7em; font-weight: 800; color: #111;
+    margin: 0 0 0.3em 0; line-height: 1.3;
+  }
+  h2, h3, h4, h5 { line-height: 1.35; margin-top: 1.8em; }
+  h2 { font-size: 1.5em; border-bottom: 1px solid var(--border); padding-bottom: .3em; }
+  h3 { font-size: 1.3em; }
+  h4 { font-size: 1.15em; }
+  h5 { font-size: 1.05em; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  img { max-width: 100%; height: auto; border-radius: 8px; margin: 12px 0; display:block; }
+  p { margin: 1em 0; }
+  ul, ol { margin:1em 0; padding-left:2em; }
+  li { margin:0.3em 0; }
+  strong { font-weight: 700; }
+  em { font-style: italic; }
+  p code, li code {
+    font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+    background: var(--code-bg); padding: 0.15em 0.35em;
+    border-radius: 4px; font-size: 0.9em;
+  }
+  .article-meta-date { color: var(--muted); font-size: 0.92em; margin: 0 0 1.5em 0; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 1.6em 0; }
+  div.sourceCode { position: relative; max-width: 100%; }
+  pre {
+    position: relative; background: var(--code-bg); border: 1px solid var(--border);
+    border-radius: 10px; padding: 16px; margin: 1.2em 0;
+    max-width: 100%; overflow-x: auto; white-space: pre;
+  }
+  pre code { background: none; padding: 0; font-family: "JetBrains Mono", "Fira Code", Consolas, monospace; font-size: .88em; line-height: 1.6; white-space: pre !important; }
+  .copy-btn {
+    position: absolute; top: 10px; right: 10px;
+    font-size: 12px; line-height: 1; color: var(--muted);
+    background: #fff; border: 1px solid var(--border); border-radius: 6px;
+    padding: 6px 10px; cursor: pointer; z-index: 10; opacity: 1;
+  }
+  .copy-btn:hover { color: var(--accent); border-color: var(--accent); }
+  @media (max-width: 640px) { pre { padding: 12px; } .copy-btn { padding: 4px 7px; font-size: 11px; } }
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('div.sourceCode').forEach(function (wrap) {
+    var pre = wrap.querySelector('pre');
+    if(!pre) return;
+    var code = pre.querySelector('code');
+    if (!code) return;
+    var btn = document.createElement('button');
+    btn.className = 'copy-btn';
+    btn.textContent = '复制';
+    btn.addEventListener('click', function () {
+      var text = code.innerText;
+      function done() { btn.textContent = '已复制'; setTimeout(function(){ btn.textContent = '复制'; }, 1500); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+      } else { fallback(); }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta); done();
       }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
-    }  </style>
-  
-  <style>
-    :root {
-      --text: #1f2328;
-      --muted: #59636e;
-      --bg: #ffffff;
-      --code-bg: #f6f8fa;
-      --border: #d0d7de;
-      --accent: #0969da;
-    }
-    * { box-sizing: border-box; }
-    body {
-      max-width: 920px !important; margin: 0 auto !important;
-      padding: 0 20px 60px !important;
-      font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
-      color: var(--text); background: var(--bg); line-height: 1.75;
-    }
-    @media (max-width: 640px) { body { padding: 0 14px 48px !important; } }
-    h1, h2, h3, h4 { line-height: 1.35; margin-top: 1.8em; }
-    h1 { font-size: 1.9em; border-bottom: 1px solid var(--border); padding-bottom: .3em; }
-    h2 { font-size: 1.45em; border-bottom: 1px solid var(--border); padding-bottom: .25em; }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    img { max-width: 100%; height: auto; border-radius: 8px; margin: 12px 0; display:block; }
-    blockquote { margin: 1em 0; padding: .4em 1em; color: var(--muted);
-      border-left: 4px solid var(--border); background: var(--code-bg); }
-    code {
-      font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
-      font-size: .9em; background: var(--code-bg); padding: .15em .35em; border-radius: 5px;
-    }
-    div.sourceCode {
-      position: relative;
-      max-width: 100%;
-    }
-    pre, pre.sourceCode {
-      position: relative; background: var(--code-bg); border: 1px solid var(--border);
-      border-radius: 10px; padding: 16px; margin: 1.2em 0;
-      max-width: 100%;
-      overflow-x: auto; white-space: pre;
-    }
-    pre code { background: none; padding: 0; font-size: .88em; line-height: 1.6; white-space: pre !important; }
-    .copy-btn {
-      position: absolute; top: 10px; right: 10px;
-      font-size: 12px; line-height: 1; color: var(--muted);
-      background: #fff; border: 1px solid var(--border); border-radius: 6px;
-      padding: 6px 10px; cursor: pointer; z-index: 10; opacity:1;
-    }
-    .copy-btn:hover { color: var(--accent); border-color: var(--accent); }
-    table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }
-    th, td { border: 1px solid var(--border); padding: 8px 12px; }
-  </style>
-  <script>
-  document.addEventListener('DOMContentLoaded', function () {
-    document.querySelectorAll('div.sourceCode').forEach(function (wrap) {
-      var pre = wrap.querySelector('pre');
-      if(!pre) return;
-      var code = pre.querySelector('code');
-      if (!code) return;
-      var btn = document.createElement('button');
-      btn.className = 'copy-btn';
-      btn.textContent = '复制';
-      btn.addEventListener('click', function () {
-        var text = code.innerText;
-        function done() { btn.textContent = '已复制'; setTimeout(function(){ btn.textContent = '复制'; }, 1500); }
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
-        } else { fallback(); }
-        function fallback() {
-          var ta = document.createElement('textarea');
-          ta.value = text; document.body.appendChild(ta); ta.select();
-          try { document.execCommand('copy'); } catch (e) {}
-          document.body.removeChild(ta); done();
-        }
-      });
-      wrap.appendChild(btn);
     });
+    wrap.appendChild(btn);
   });
-  </script>
+});
+</script>
+
 </head>
 <body>
-<p>debian上用sftp连接远程服务器 在文件软件上方地址栏输入：
-sftp://用户名@你的服务器IP:22 ,例如：sftp://root@192.168.31.11:22</p>
-<p><img src="debian上用sftp连接远程服务器-1794745672079.png"
-alt="debian上用sftp连接远程服务器-1794745672079.png" />
-然后弹出窗口，输入密码，点解锁即可</p>
-<p><img src="debian上用sftp连接远程服务器-1794745630664.png"
-alt="debian上用sftp连接远程服务器-1794745630664.png" />
-解锁后就打开了</p>
-<figure>
-<img src="debian上用sftp连接远程服务器-1794745891952.png"
-alt="debian上用sftp连接远程服务器-1794745891952.png" />
-<figcaption
-aria-hidden="true">debian上用sftp连接远程服务器-1794745891952.png</figcaption>
-</figure>
+<h1 class="article-title">debian上用sftp连接远程服务器</h1>
+<div class="article-meta-date">📅 最后修改：2026-12-05</div>
+<hr>
+<p>created: 2026年11月15日星期日晚上8点26分+08:00</p>
+<p>modified: 2026年11月15日星期日晚上8点32分+08:00</p>
+<hr>
+<p>debian上用sftp连接远程服务器</p>
+<p>在文件软件上方地址栏输入：</p>
+<p>sftp://用户名@你的服务器IP:22 ,例如：sftp://root@192.168.31.11:22</p>
+
+<p><img alt="debian上用sftp连接远程服务器-1794745672079.png" src="debian%E4%B8%8A%E7%94%A8sftp%E8%BF%9E%E6%8E%A5%E8%BF%9C%E7%A8%8B%E6%9C%8D%E5%8A%A1%E5%99%A8-1794745672079.png"></p>
+<p>然后弹出窗口，输入密码，点解锁即可</p>
+
+<p><img alt="debian上用sftp连接远程服务器-1794745630664.png" src="debian%E4%B8%8A%E7%94%A8sftp%E8%BF%9E%E6%8E%A5%E8%BF%9C%E7%A8%8B%E6%9C%8D%E5%8A%A1%E5%99%A8-1794745630664.png"></p>
+<p>解锁后就打开了</p>
+
+<p><img alt="debian上用sftp连接远程服务器-1794745891952.png" src="debian%E4%B8%8A%E7%94%A8sftp%E8%BF%9E%E6%8E%A5%E8%BF%9C%E7%A8%8B%E6%9C%8D%E5%8A%A1%E5%99%A8-1794745891952.png"></p>
 </body>
 </html>
