@@ -2,52 +2,40 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>文章列表</title>
+
 <style>
-  :root {
-    --text: #1f2328; --muted: #59636e; --bg: #f6f8fa;
-    --card: #ffffff; --border: #d0d7de; --accent: #0969da;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; padding: 40px 20px 80px; background: var(--bg); color: var(--text);
-    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
-    line-height: 1.6;
-  }
-  .wrap { max-width: 760px; margin: 0 auto; }
-  header h1 { font-size: 1.8em; margin: 0 0 .3em; }
-  header p { color: var(--muted); margin: 0 0 2em; }
-  .card-list { display: flex; flex-direction: column; gap: 16px; }
-  .card {
-    display: block; background: var(--card); border: 1px solid var(--border);
-    border-radius: 14px; padding: 20px 22px; text-decoration: none; color: var(--text);
-    transition: box-shadow .15s, transform .15s;
-  }
-  .card:hover { box-shadow: 0 6px 20px rgba(31,35,40,.10); transform: translateY(-2px); }
-  .card .title { font-size: 1.15em; font-weight: 600; margin-bottom: 6px; }
-  .card .meta { color: var(--accent); font-size: .85em; }
-  .card:hover .meta { text-decoration: underline; }
-  footer { margin-top: 3em; color: var(--muted); font-size: .85em; text-align: center; }
+:root{--text:#1f2328;--muted:#59636e;--bg:#ffffff;--code-bg:#f6f8fa;--border:#d0d7de;--accent:#0969da;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f7f8fa;color:var(--text);padding:40px 16px;line-height:1.65;}
+.container{max-width:860px;margin:0 auto;}
+h1{text-align:center;margin-bottom:32px;font-size:2.2rem;}
+.card{background:#fff;border-radius:12px;border:1px solid var(--border);padding:22px 26px;margin-bottom:16px;transition:transform .2s,box-shadow .2s;}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,0.08);}
+.card a{display:block;text-decoration:none;color:inherit;}
+.card-title{font-size:1.25rem;font-weight:600;color:#111;margin-bottom:6px;}
+.card-more{color:var(--accent);font-size:0.95rem;}
+@media(max-width:640px){h1{font-size:1.7rem;}.card{padding:18px 20px;}}
 </style>
+
 </head>
-<body>
-<div class="wrap">
-  <header>
-    <h1>文章列表</h1>
-    <p>共 2 篇笔记</p>
-  </header>
-  <div class="card-list">
-    <a class="card" href="https://jsdwei.github.io/blog/Termux%20%E7%8E%AF%E5%A2%83%E4%BF%AE%E6%94%B9%E7%85%A7%E7%89%87%E6%96%87%E4%BB%B6%E5%90%8D/Termux%20%E7%8E%AF%E5%A2%83%E4%BF%AE%E6%94%B9%E7%85%A7%E7%89%87%E6%96%87%E4%BB%B6%E5%90%8D.html">
-      <div class="title">跳过已按日期命名</div>
-      <div class="meta">阅读全文 →</div>
-    </a>
-    <a class="card" href="https://jsdwei.github.io/blog/debian%E4%B8%8A%E7%94%A8sftp%E8%BF%9E%E6%8E%A5%E8%BF%9C%E7%A8%8B%E6%9C%8D%E5%8A%A1%E5%99%A8/debian%E4%B8%8A%E7%94%A8sftp%E8%BF%9E%E6%8E%A5%E8%BF%9C%E7%A8%8B%E6%9C%8D%E5%8A%A1%E5%99%A8.html">
-      <div class="title">debian上用sftp连接远程服务器</div>
-      <div class="meta">阅读全文 →</div>
-    </a>
-  </div>
-  <footer>由本地脚本生成 · GitHub Pages</footer>
+<body><div class="container">
+<h1>文章列表</h1>
+
+<div class="card">
+<a href="https://jsdwei.github.io/blog/Termux 环境修改照片文件名/Termux 环境修改照片文件名.html">
+<div class="card-title">Termux 环境修改照片文件名</div>
+<div class="card-more">阅读全文 →</div>
+</a>
 </div>
-</body>
-</html>
+
+
+<div class="card">
+<a href="https://jsdwei.github.io/blog/debian上用sftp连接远程服务器/debian上用sftp连接远程服务器.html">
+<div class="card-title">debian上用sftp连接远程服务器</div>
+<div class="card-more">阅读全文 →</div>
+</a>
+</div>
+
+</div></body></html>

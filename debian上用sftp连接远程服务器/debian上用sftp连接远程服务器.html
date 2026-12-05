@@ -4,143 +4,11 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>debian上用sftp连接远程服务器</title>
+  <title>_tmp</title>
   <style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
-    html {
-      color: #1a1a1a;
-      color: light-dark(#1a1a1a, #fdfdfd);
-      background-color: #fdfdfd;
-      background-color: light-dark(#fdfdfd, #1a1a1a);
-      color-scheme: light dark;
-    }
-    body {
-      margin: 0 auto;
-      max-width: 36em;
-      padding-left: 50px;
-      padding-right: 50px;
-      padding-top: 50px;
-      padding-bottom: 50px;
-      hyphens: auto;
-      overflow-wrap: break-word;
-      text-rendering: optimizeLegibility;
-      font-kerning: normal;
-    }
-    @media (max-width: 600px) {
-      body {
-        font-size: 0.9em;
-        padding: 12px;
-      }
-      h1 {
-        font-size: 1.8em;
-      }
-    }
-    p {
-      margin: 1em 0;
-    }
-    a, a:visited {
-      color: inherit;
-    }
-    img {
-      max-width: 100%;
-    }
-    svg {
-      height: auto;
-      max-width: 100%;
-    }
-    h1, h2, h3, h4, h5, h6 {
-      margin-top: 1.4em;
-    }
-    h5, h6 {
-      font-size: 1em;
-      font-style: italic;
-    }
-    h6 {
-      font-weight: normal;
-    }
-    ol, ul {
-      padding-left: 1.7em;
-      margin-top: 1em;
-    }
-    li > ol, li > ul {
-      margin-top: 0;
-    }
-    blockquote {
-      margin: 1em 0 1em 1.7em;
-      padding-left: 1em;
-      border-left: 2px solid;
-      border-color: #e6e6e6;
-      border-color: light-dark(#e6e6e6, #4c4c4c);
-      color: #606060;
-      color: light-dark(#606060, #b6b6b6);
-    }
-    code {
-      white-space: pre-wrap;
-      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
-      font-size: 85%;
-      margin: 0;
-      hyphens: manual;
-    }
-    pre {
-      margin: 1em 0;
-      overflow: auto;
-    }
-    pre code {
-      padding: 0;
-      overflow: visible;
-      overflow-wrap: normal;
-    }
-    .sourceCode {
-     background-color: transparent;
-     overflow: visible;
-    }
-    hr {
-      border: none;
-      border-top: 1px solid currentColor;
-      height: 1px;
-      margin: 1em 0;
-    }
-    table {
-      margin: 1em 0;
-      border-collapse: collapse;
-      width: 100%;
-      overflow-x: auto;
-      display: block;
-      font-variant-numeric: lining-nums tabular-nums;
-    }
-    table caption {
-      margin-bottom: 0.75em;
-    }
-    tbody {
-      margin-top: 0.5em;
-      border-top: 1px solid currentColor;
-      border-bottom: 1px solid currentColor;
-    }
-    th {
-      border-top: 1px solid currentColor;
-      padding: 0.25em 0.5em 0.25em 0.5em;
-    }
-    td {
-      padding: 0.125em 0.5em 0.25em 0.5em;
-    }
-    header {
-      margin-bottom: 4em;
-      text-align: center;
-    }
-    #TOC li {
-      list-style: none;
-    }
-    #TOC ul {
-      padding-left: 1.3em;
-    }
-    #TOC > ul {
-      padding-left: 0;
-    }
-    #TOC a:not(:hover) {
-      text-decoration: none;
-    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -185,94 +53,96 @@
         page-break-after: avoid;
       }
     }  </style>
-
-<style>
-  :root {
-    --text: #1f2328;
-    --muted: #59636e;
-    --bg: #ffffff;
-    --code-bg: #f6f8fa;
-    --border: #d0d7de;
-    --accent: #0969da;
-  }
-  * { box-sizing: border-box; }
-  body {
-    max-width: 920px !important; margin: 0 auto !important;
-    padding: 0 20px 60px !important;
-    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
-    color: var(--text); background: var(--bg); line-height: 1.75;
-  }
-  @media (max-width: 640px) { body { padding: 0 14px 48px !important; } }
-  h1, h2, h3, h4 { line-height: 1.35; margin-top: 1.8em; }
-  h1 { font-size: 1.9em; border-bottom: 1px solid var(--border); padding-bottom: .3em; }
-  h2 { font-size: 1.45em; border-bottom: 1px solid var(--border); padding-bottom: .25em; }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  img { max-width: 100%; height: auto; border-radius: 8px; margin: 12px 0; }
-  blockquote { margin: 1em 0; padding: .4em 1em; color: var(--muted);
-    border-left: 4px solid var(--border); background: var(--code-bg); }
-  code {
-    font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
-    font-size: .9em; background: var(--code-bg); padding: .15em .35em; border-radius: 5px;
-  }
-  pre {
-    position: relative; background: var(--code-bg); border: 1px solid var(--border);
-    border-radius: 10px; padding: 16px; margin: 1.2em 0;
-    overflow-x: auto; white-space: pre;
-  }
-  pre code { background: none; padding: 0; font-size: .88em; line-height: 1.6; white-space: pre; }
-  .copy-btn {
-    position: absolute; top: 10px; right: 10px;
-    font-size: 12px; line-height: 1; color: var(--muted);
-    background: #fff; border: 1px solid var(--border); border-radius: 6px;
-    padding: 6px 10px; cursor: pointer; opacity: 0; transition: opacity .15s;
-  }
-  pre:hover .copy-btn { opacity: 1; }
-  .copy-btn:hover { color: var(--accent); border-color: var(--accent); }
-  table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }
-  th, td { border: 1px solid var(--border); padding: 8px 12px; }
-</style>
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-  document.querySelectorAll('pre').forEach(function (pre) {
-    var code = pre.querySelector('code');
-    if (!code) return;
-    var btn = document.createElement('button');
-    btn.className = 'copy-btn';
-    btn.textContent = '复制';
-    btn.addEventListener('click', function () {
-      var text = code.innerText;
-      function done() { btn.textContent = '已复制'; setTimeout(function(){ btn.textContent = '复制'; }, 1500); }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
-      } else { fallback(); }
-      function fallback() {
-        var ta = document.createElement('textarea');
-        ta.value = text; document.body.appendChild(ta); ta.select();
-        try { document.execCommand('copy'); } catch (e) {}
-        document.body.removeChild(ta); done();
-      }
+  
+  <style>
+    :root {
+      --text: #1f2328;
+      --muted: #59636e;
+      --bg: #ffffff;
+      --code-bg: #f6f8fa;
+      --border: #d0d7de;
+      --accent: #0969da;
+    }
+    * { box-sizing: border-box; }
+    body {
+      max-width: 920px !important; margin: 0 auto !important;
+      padding: 0 20px 60px !important;
+      font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      color: var(--text); background: var(--bg); line-height: 1.75;
+    }
+    @media (max-width: 640px) { body { padding: 0 14px 48px !important; } }
+    h1, h2, h3, h4 { line-height: 1.35; margin-top: 1.8em; }
+    h1 { font-size: 1.9em; border-bottom: 1px solid var(--border); padding-bottom: .3em; }
+    h2 { font-size: 1.45em; border-bottom: 1px solid var(--border); padding-bottom: .25em; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    img { max-width: 100%; height: auto; border-radius: 8px; margin: 12px 0; }
+    blockquote { margin: 1em 0; padding: .4em 1em; color: var(--muted);
+      border-left: 4px solid var(--border); background: var(--code-bg); }
+    code {
+      font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+      font-size: .9em; background: var(--code-bg); padding: .15em .35em; border-radius: 5px;
+    }
+    pre {
+      position: relative; background: var(--code-bg); border: 1px solid var(--border);
+      border-radius: 10px; padding: 16px; margin: 1.2em 0;
+      overflow-x: auto; white-space: pre;
+    }
+    pre code { background: none; padding: 0; font-size: .88em; line-height: 1.6; white-space: pre; }
+    .copy-btn {
+      position: absolute; top: 10px; right: 10px;
+      font-size: 12px; line-height: 1; color: var(--muted);
+      background: #fff; border: 1px solid var(--border); border-radius: 6px;
+      padding: 6px 10px; cursor: pointer; opacity: 0; transition: opacity .15s;
+    }
+    pre:hover .copy-btn { opacity: 1; }
+    .copy-btn:hover { color: var(--accent); border-color: var(--accent); }
+    table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }
+    th, td { border: 1px solid var(--border); padding: 8px 12px; }
+  </style>
+  <script>
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('pre').forEach(function (pre) {
+      var code = pre.querySelector('code');
+      if (!code) return;
+      var btn = document.createElement('button');
+      btn.className = 'copy-btn';
+      btn.textContent = '复制';
+      btn.addEventListener('click', function () {
+        var text = code.innerText;
+        function done() { btn.textContent = '已复制'; setTimeout(function(){ btn.textContent = '复制'; }, 1500); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+        } else { fallback(); }
+        function fallback() {
+          var ta = document.createElement('textarea');
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta); done();
+        }
+      });
+      pre.appendChild(btn);
     });
-    pre.appendChild(btn);
   });
-});
-</script>
-
+  </script>
 </head>
 <body>
-<header id="title-block-header">
-<h1 class="title">debian上用sftp连接远程服务器</h1>
-</header>
 <p>debian上用sftp连接远程服务器 在文件软件上方地址栏输入：
 sftp://用户名@你的服务器IP:22 ,例如：sftp://root@192.168.31.11:22</p>
 <p><img
-src="https://jsdwei.github.io/blog/debian%E4%B8%8A%E7%94%A8sftp%E8%BF%9E%E6%8E%A5%E8%BF%9C%E7%A8%8B%E6%9C%8D%E5%8A%A1%E5%99%A8/debian%E4%B8%8A%E7%94%A8sftp%E8%BF%9E%E6%8E%A5%E8%BF%9C%E7%A8%8B%E6%9C%8D%E5%8A%A1%E5%99%A8-1794745672079.png"
+src="https://jsdwei.github.io/blog/debian上用sftp连接远程服务器/fujian/debian上用sftp连接远程服务器-1794745672079.png"
 alt="debian上用sftp连接远程服务器-1794745672079.png" />
-然后弹出窗口，输入密码，点解锁即可 <img
-src="https://jsdwei.github.io/blog/debian%E4%B8%8A%E7%94%A8sftp%E8%BF%9E%E6%8E%A5%E8%BF%9C%E7%A8%8B%E6%9C%8D%E5%8A%A1%E5%99%A8/debian%E4%B8%8A%E7%94%A8sftp%E8%BF%9E%E6%8E%A5%E8%BF%9C%E7%A8%8B%E6%9C%8D%E5%8A%A1%E5%99%A8-1794745630664.png"
-alt="debian上用sftp连接远程服务器-1794745630664.png" /> 解锁后就打开了
+然后弹出窗口，输入密码，点解锁即可</p>
+<p><img
+src="https://jsdwei.github.io/blog/debian上用sftp连接远程服务器/fujian/debian上用sftp连接远程服务器-1794745630664.png"
+alt="debian上用sftp连接远程服务器-1794745630664.png" />
+解锁后就打开了</p>
+<figure>
 <img
-src="https://jsdwei.github.io/blog/debian%E4%B8%8A%E7%94%A8sftp%E8%BF%9E%E6%8E%A5%E8%BF%9C%E7%A8%8B%E6%9C%8D%E5%8A%A1%E5%99%A8/debian%E4%B8%8A%E7%94%A8sftp%E8%BF%9E%E6%8E%A5%E8%BF%9C%E7%A8%8B%E6%9C%8D%E5%8A%A1%E5%99%A8-1794745891952.png"
-alt="debian上用sftp连接远程服务器-1794745891952.png" /></p>
+src="https://jsdwei.github.io/blog/debian上用sftp连接远程服务器/fujian/debian上用sftp连接远程服务器-1794745891952.png"
+alt="debian上用sftp连接远程服务器-1794745891952.png" />
+<figcaption
+aria-hidden="true">debian上用sftp连接远程服务器-1794745891952.png</figcaption>
+</figure>
 </body>
 </html>
