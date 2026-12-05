@@ -254,7 +254,7 @@
   <style>
     :root {
       --text: #1f2328;
-      --muted: #59636e;
+      --muted: #656d76;
       --bg: #ffffff;
       --code-bg: #f6f8fa;
       --border: #d0d7de;
@@ -262,16 +262,16 @@
     }
     * { box-sizing: border-box; }
     body {
-      max-width: 920px !important;
-      margin: 0 auto !important;
-      padding: 0 20px 60px !important;
-      font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 20px 60px;
+      font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
       color: var(--text);
       background: var(--bg);
       line-height: 1.75;
     }
     @media (max-width: 640px) {
-      body { padding: 0 14px 48px !important; }
+      body { padding: 0 14px 48px; }
     }
     h1, h2, h3, h4 { line-height: 1.35; margin-top: 1.8em; }
     h1 { font-size: 1.9em; border-bottom: 1px solid var(--border); padding-bottom: .3em; }
@@ -292,11 +292,6 @@
       background: var(--code-bg);
       padding: .15em .35em;
       border-radius: 5px;
-    }
-    div.sourceCode {
-      max-width: 100%;
-      overflow-x: auto;
-      border-radius: 10px;
     }
     pre {
       position: relative;
@@ -348,25 +343,24 @@
           setTimeout(function () { btn.textContent = '复制'; }, 1500);
         }
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
+          navigator.clipboard.writeText(text).then(done, fallbackCopy);
         } else {
-          fallbackCopy(text, done);
+          fallbackCopy();
+        }
+        function fallbackCopy() {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          done();
         }
       });
       pre.appendChild(btn);
     });
-
-    function fallbackCopy(text, done) {
-      var ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.left = '-9999px';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); } catch (e) {}
-      document.body.removeChild(ta);
-      done();
-    }
   });
   </script>
 </head>
@@ -409,8 +403,9 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="
 <span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span></code></pre></div>
 <figure>
 <embed
-src="https://jsdwei.github.io/blog/Termux%20环境修改照片文件名/rename_photo_by_exif.sh" />
-<figcaption aria-hidden="true">rename_photo_by_exif.sh</figcaption>
+src="https://jsdwei.github.io/blog/Termux%20环境修改照片文件名/fujian/rename_photo_by_exif.sh" />
+<figcaption
+aria-hidden="true">fujian/rename_photo_by_exif.sh</figcaption>
 </figure>
 </body>
 </html>
