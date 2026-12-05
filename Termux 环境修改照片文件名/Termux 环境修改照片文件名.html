@@ -148,7 +148,7 @@
       font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
       font-size: .9em; background: var(--code-bg); padding: .15em .35em; border-radius: 5px;
     }
-    div.sourceCode { max-width: 100%; overflow-x: auto; }
+    div.sourceCode { position: relative; max-width: 100%; }
     pre, pre.sourceCode {
       position: relative; background: var(--code-bg); border: 1px solid var(--border);
       border-radius: 10px; padding: 16px; margin: 1.2em 0;
@@ -170,6 +170,7 @@
     document.querySelectorAll('pre').forEach(function (pre) {
       var code = pre.querySelector('code');
       if (!code) return;
+      var wrap = (pre.parentElement && pre.parentElement.tagName !== 'BODY') ? pre.parentElement : pre;
       var btn = document.createElement('button');
       btn.className = 'copy-btn';
       btn.textContent = '复制';
@@ -186,7 +187,7 @@
           document.body.removeChild(ta); done();
         }
       });
-      pre.appendChild(btn);
+      wrap.appendChild(btn);
     });
   });
   </script>
