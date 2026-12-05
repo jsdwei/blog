@@ -9,6 +9,138 @@
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -130,42 +262,74 @@
     }
     * { box-sizing: border-box; }
     body {
-      max-width: 920px !important; margin: 0 auto !important;
+      max-width: 920px !important;
+      margin: 0 auto !important;
       padding: 0 20px 60px !important;
       font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
-      color: var(--text); background: var(--bg); line-height: 1.75;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.75;
     }
-    @media (max-width: 640px) { body { padding: 0 14px 48px !important; } }
+    @media (max-width: 640px) {
+      body { padding: 0 14px 48px !important; }
+    }
     h1, h2, h3, h4 { line-height: 1.35; margin-top: 1.8em; }
     h1 { font-size: 1.9em; border-bottom: 1px solid var(--border); padding-bottom: .3em; }
     h2 { font-size: 1.45em; border-bottom: 1px solid var(--border); padding-bottom: .25em; }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    img { max-width: 100%; height: auto; border-radius: 8px; margin: 12px 0; display:block; }
-    blockquote { margin: 1em 0; padding: .4em 1em; color: var(--muted);
-      border-left: 4px solid var(--border); background: var(--code-bg); }
+    img { max-width: 100%; height: auto; border-radius: 8px; margin: 12px 0; display: block; }
+    blockquote {
+      margin: 1em 0;
+      padding: .4em 1em;
+      color: var(--muted);
+      border-left: 4px solid var(--border);
+      background: var(--code-bg);
+    }
     code {
       font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
-      font-size: .9em; background: var(--code-bg); padding: .15em .35em; border-radius: 5px;
+      font-size: .9em;
+      background: var(--code-bg);
+      padding: .15em .35em;
+      border-radius: 5px;
     }
     div.sourceCode {
       max-width: 100%;
       overflow-x: auto;
+      border-radius: 10px;
     }
     pre {
-      position: relative; background: var(--code-bg); border: 1px solid var(--border);
-      border-radius: 10px; padding: 16px; margin: 1.2em 0;
+      position: relative;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin: 1.2em 0;
       overflow-x: auto;
       max-width: 100%;
       white-space: pre;
     }
-    pre code { background: none; padding: 0; font-size: .88em; line-height: 1.6; white-space: pre; }
+    pre code {
+      background: none;
+      padding: 0;
+      font-size: .88em;
+      line-height: 1.6;
+      white-space: pre;
+    }
     .copy-btn {
-      position: absolute; top: 10px; right: 10px;
-      font-size: 12px; line-height: 1; color: var(--muted);
-      background: #fff; border: 1px solid var(--border); border-radius: 6px;
-      padding: 6px 10px; cursor: pointer;
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      font-size: 12px;
+      line-height: 1;
+      color: var(--muted);
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      cursor: pointer;
       opacity: 1;
+      z-index: 2;
     }
     .copy-btn:hover { color: var(--accent); border-color: var(--accent); }
     table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }
@@ -181,19 +345,30 @@
       btn.textContent = '复制';
       btn.addEventListener('click', function () {
         var text = code.innerText;
-        function done() { btn.textContent = '已复制'; setTimeout(function(){ btn.textContent = '复制'; }, 1500); }
+        function done() {
+          btn.textContent = '已复制';
+          setTimeout(function () { btn.textContent = '复制'; }, 1500);
+        }
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
-        } else { fallback(); }
-        function fallback() {
-          var ta = document.createElement('textarea');
-          ta.value = text; document.body.appendChild(ta); ta.select();
-          try { document.execCommand('copy'); } catch (e) {}
-          document.body.removeChild(ta); done();
+          navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
+        } else {
+          fallbackCopy(text, done);
         }
       });
       pre.appendChild(btn);
     });
+
+    function fallbackCopy(text, done) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      done();
+    }
   });
   </script>
 </head>
@@ -209,7 +384,7 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="va">fname</span><span class="op">=</span><span class="va">$(</span><span class="fu">basename</span> <span class="st">&quot;</span><span class="va">$img</span><span class="st">&quot;</span><span class="va">)</span></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="co"># 跳过已按日期命名</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="kw">[[</span> <span class="st">&quot;</span><span class="va">$fname</span><span class="st">&quot;</span> <span class="ot">=~</span> <span class="pp">^</span><span class="op">[</span><span class="ss">0</span><span class="op">-</span><span class="ss">9</span><span class="op">]</span><span class="va">{</span><span class="dv">4</span><span class="va">}</span><span class="ss">-</span><span class="op">[</span><span class="ss">0</span><span class="op">-</span><span class="ss">9</span><span class="op">]</span><span class="va">{</span><span class="dv">2</span><span class="va">}</span><span class="ss">-</span><span class="op">[</span><span class="ss">0</span><span class="op">-</span><span class="ss">9</span><span class="op">]</span><span class="va">{</span><span class="dv">2</span><span class="va">}</span><span class="ss">_</span><span class="op">[</span><span class="ss">0</span><span class="op">-</span><span class="ss">9</span><span class="op">]</span><span class="va">{</span><span class="dv">2</span><span class="va">}</span><span class="ss">-</span><span class="op">[</span><span class="ss">0</span><span class="op">-</span><span class="ss">9</span><span class="op">]</span><span class="va">{</span><span class="dv">2</span><span class="va">}</span><span class="ss">-</span><span class="op">[</span><span class="ss">0</span><span class="op">-</span><span class="ss">9</span><span class="op">]</span><span class="va">{</span><span class="dv">2</span><span class="va">}</span> <span class="kw">]];</span> <span class="cf">then</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="ex">[</span><span class="st">&quot;</span><span class="va">$fname</span><span class="st">&quot;</span> =~ ^<span class="pp">[</span><span class="ss">0</span><span class="pp">-</span><span class="ss">9</span><span class="pp">]</span>{4}-<span class="pp">[</span><span class="ss">0</span><span class="pp">-</span><span class="ss">9</span><span class="pp">]</span>{2}-<span class="pp">[</span><span class="ss">0</span><span class="pp">-</span><span class="ss">9</span><span class="pp">]</span>{2}_<span class="pp">[</span><span class="ss">0</span><span class="pp">-</span><span class="ss">9</span><span class="pp">]</span>{2}-<span class="pp">[</span><span class="ss">0</span><span class="pp">-</span><span class="ss">9</span><span class="pp">]</span>{2}-<span class="pp">[</span><span class="ss">0</span><span class="pp">-</span><span class="ss">9</span><span class="pp">]</span>{2}]<span class="er">(</span><span class="ex">https://jsdwei.github.io/blog/Termux</span> 环境修改照片文件名/<span class="st">&quot;</span><span class="va">$fname</span><span class="st">&quot;</span> =~ ^<span class="pp">[</span><span class="ss">0</span><span class="pp">-</span><span class="ss">9</span><span class="pp">]</span>{4}-<span class="pp">[</span><span class="ss">0</span><span class="pp">-</span><span class="ss">9</span><span class="pp">]</span>{2}-<span class="pp">[</span><span class="ss">0</span><span class="pp">-</span><span class="ss">9</span><span class="pp">]</span>{2}_<span class="pp">[</span><span class="ss">0</span><span class="pp">-</span><span class="ss">9</span><span class="pp">]</span>{2}-<span class="pp">[</span><span class="ss">0</span><span class="pp">-</span><span class="ss">9</span><span class="pp">]</span>{2}-<span class="pp">[</span><span class="ss">0</span><span class="pp">-</span><span class="ss">9</span><span class="pp">]</span>{2}<span class="kw">);</span> <span class="cf">then</span></span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">echo</span> <span class="st">&quot;已跳过（已命名）：</span><span class="va">$img</span><span class="st">&quot;</span></span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">continue</span></span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="cf">fi</span></span>
@@ -234,7 +409,10 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="
 <span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mv</span> <span class="at">-n</span> <span class="st">&quot;</span><span class="va">$img</span><span class="st">&quot;</span> <span class="st">&quot;</span><span class="va">$dir</span><span class="st">/</span><span class="va">$new</span><span class="st">&quot;</span></span>
 <span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>  <span class="bu">echo</span> <span class="st">&quot;重命名：</span><span class="va">$img</span><span class="st"> → </span><span class="va">$dir</span><span class="st">/</span><span class="va">$new</span><span class="st">&quot;</span></span>
 <span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span></code></pre></div>
-<p><a
-href="https://jsdwei.github.io/blog/Termux%20环境修改照片文件名/rename_photo_by_exif.sh">rename_photo_by_exif.sh</a></p>
+<figure>
+<embed
+src="https://jsdwei.github.io/blog/Termux%20环境修改照片文件名/rename_photo_by_exif.sh" />
+<figcaption aria-hidden="true">rename_photo_by_exif.sh</figcaption>
+</figure>
 </body>
 </html>
