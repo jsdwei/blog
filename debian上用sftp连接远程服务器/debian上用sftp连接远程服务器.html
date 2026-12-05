@@ -83,19 +83,25 @@
       font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
       font-size: .9em; background: var(--code-bg); padding: .15em .35em; border-radius: 5px;
     }
+    div.sourceCode {
+      max-width: 100%;
+      overflow-x: auto;
+    }
     pre {
       position: relative; background: var(--code-bg); border: 1px solid var(--border);
       border-radius: 10px; padding: 16px; margin: 1.2em 0;
-      overflow-x: auto; white-space: pre;
+      overflow-x: auto;
+      max-width: 100%;
+      white-space: pre;
     }
     pre code { background: none; padding: 0; font-size: .88em; line-height: 1.6; white-space: pre; }
     .copy-btn {
       position: absolute; top: 10px; right: 10px;
       font-size: 12px; line-height: 1; color: var(--muted);
       background: #fff; border: 1px solid var(--border); border-radius: 6px;
-      padding: 6px 10px; cursor: pointer; opacity: 0; transition: opacity .15s;
+      padding: 6px 10px; cursor: pointer;
+      opacity: 1;
     }
-    pre:hover .copy-btn { opacity: 1; }
     .copy-btn:hover { color: var(--accent); border-color: var(--accent); }
     table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }
     th, td { border: 1px solid var(--border); padding: 8px 12px; }
