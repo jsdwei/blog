@@ -148,18 +148,22 @@
       font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
       font-size: .9em; background: var(--code-bg); padding: .15em .35em; border-radius: 5px;
     }
-    div.sourceCode { position: relative; max-width: 100%; }
+    div.sourceCode {
+      position: relative;
+      max-width: 100%;
+    }
     pre, pre.sourceCode {
       position: relative; background: var(--code-bg); border: 1px solid var(--border);
       border-radius: 10px; padding: 16px; margin: 1.2em 0;
-      max-width: 100%; overflow-x: auto; white-space: pre;
+      max-width: 100%;
+      overflow-x: auto; white-space: pre;
     }
-    pre code, pre > code.sourceCode { background: none; padding: 0; font-size: .88em; line-height: 1.6; white-space: pre !important; }
+    pre code { background: none; padding: 0; font-size: .88em; line-height: 1.6; white-space: pre !important; }
     .copy-btn {
       position: absolute; top: 10px; right: 10px;
       font-size: 12px; line-height: 1; color: var(--muted);
       background: #fff; border: 1px solid var(--border); border-radius: 6px;
-      padding: 6px 10px; cursor: pointer; opacity: 1; z-index: 2;
+      padding: 6px 10px; cursor: pointer; z-index: 10; opacity:1;
     }
     .copy-btn:hover { color: var(--accent); border-color: var(--accent); }
     table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }
@@ -167,10 +171,11 @@
   </style>
   <script>
   document.addEventListener('DOMContentLoaded', function () {
-    document.querySelectorAll('pre').forEach(function (pre) {
+    document.querySelectorAll('div.sourceCode').forEach(function (wrap) {
+      var pre = wrap.querySelector('pre');
+      if(!pre) return;
       var code = pre.querySelector('code');
       if (!code) return;
-      var wrap = (pre.parentElement && pre.parentElement.tagName !== 'BODY') ? pre.parentElement : pre;
       var btn = document.createElement('button');
       btn.className = 'copy-btn';
       btn.textContent = '复制';
@@ -229,7 +234,6 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="
 <span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mv</span> <span class="at">-n</span> <span class="st">&quot;</span><span class="va">$img</span><span class="st">&quot;</span> <span class="st">&quot;</span><span class="va">$dir</span><span class="st">/</span><span class="va">$new</span><span class="st">&quot;</span></span>
 <span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>  <span class="bu">echo</span> <span class="st">&quot;重命名：</span><span class="va">$img</span><span class="st"> → </span><span class="va">$dir</span><span class="st">/</span><span class="va">$new</span><span class="st">&quot;</span></span>
 <span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span></code></pre></div>
-<p><a
-href="https://jsdwei.github.io/blog/Termux%20环境修改照片文件名/rename_photo_by_exif.sh">rename_photo_by_exif.sh</a></p>
+<p><a href="rename_photo_by_exif.sh">rename_photo_by_exif.sh</a></p>
 </body>
 </html>
