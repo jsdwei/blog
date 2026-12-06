@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LibreCAD命令</title>
+
+<style>
+  :root {
+    --text: #1f2328;
+    --muted: #59636e;
+    --bg: #ffffff;
+    --code-bg: #f6f8fa;
+    --border: #d0d7de;
+    --accent: #0969da;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.75;
+  }
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+  }
+  @media (max-width: 640px) {
+    .container { padding: 0 14px 40px; font-size: 15px; }
+  }
+  h1.article-title {
+    font-size: 1.8em;
+    font-weight: 800;
+    margin-top: 1em;
+    margin-bottom: 0.2em;
+    word-wrap: break-word;
+  }
+  h2, h3, h4, h5 { line-height: 1.35; margin-top: 1.8em; word-wrap: break-word; }
+  h2 { font-size: 1.5em; border-bottom: 1px solid var(--border); padding-bottom: .3em; }
+  h3 { font-size: 1.3em; }
+  a { color: var(--accent); text-decoration: none; word-break: break-all; }
+  a:hover { text-decoration: underline; }
+  img { max-width: 100%; height: auto; border-radius: 8px; margin: 12px 0; display: block; }
+  p { margin: 1em 0; word-wrap: break-word; }
+  ul, ol { margin: 1em 0; padding-left: 2em; }
+  li { margin: 0.3em 0; }
+  
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    background: var(--code-bg);
+    padding: 0.15em 0.35em;
+    border-radius: 4px;
+    font-size: 0.9em;
+    word-break: break-all;
+  }
+  
+  .article-meta-date {
+    color: var(--muted);
+    font-size: 0.92em;
+    margin-bottom: 2em;
+  }
+  hr { border: none; border-top: 1px solid var(--border); margin: 1.6em 0; }
+  
+  .code-wrapper {
+    position: relative;
+    margin: 1.2em 0;
+    max-width: 100%;
+  }
+  
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 0; 
+    max-width: 100%;
+    overflow-x: auto;
+    box-sizing: border-box;
+    font-size: 13.5px;
+    line-height: 1.6;
+    tab-size: 4;
+  }
+  
+  pre code {
+    display: block;
+    background: none;
+    padding: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    letter-spacing: 0;
+    white-space: pre;
+    word-break: normal;
+    overflow-wrap: normal;
+  }
+  
+  @media (max-width: 640px) {
+    pre { padding: 10px 12px; font-size: 12.5px; }
+  }
+  
+  .copy-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-size: 12px;
+    color: var(--muted);
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 8px;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .copy-btn:hover { color: var(--accent); border-color: var(--accent); }
+  
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; overflow-x: auto; display: block; }
+  th, td { border: 1px solid var(--border); padding: 6px 12px; text-align: left; }
+  th { background: var(--code-bg); }
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('pre').forEach(function (pre) {
+    var code = pre.querySelector('code');
+    if (!code) return;
+    
+    var wrapper = document.createElement('div');
+    wrapper.className = 'code-wrapper';
+    pre.parentNode.insertBefore(wrapper, pre);
+    wrapper.appendChild(pre);
+    
+    var btn = document.createElement('button');
+    btn.className = 'copy-btn';
+    btn.textContent = '复制';
+    wrapper.appendChild(btn);
+    
+    btn.addEventListener('click', function () {
+      var text = code.innerText;
+      function done() {
+        btn.textContent = '已复制';
+        btn.style.color = '#0969da';
+        setTimeout(function(){ btn.textContent = '复制'; btn.style.color = ''; }, 1500);
+      }
+      
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else {
+        fallback();
+      }
+      
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'absolute';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) { console.error(e); }
+        document.body.removeChild(ta);
+        done();
+      }
+    });
+  });
+});
+</script>
+
+</head>
+<body>
+<div class="container">
+<h1 class="article-title">LibreCAD命令</h1>
+<div class="article-meta-date">📅 最后更新：2026-10-31</div>
+<h1 id="librecad-命令行缩写对照表中文">LibreCAD 命令行缩写对照表（中文）</h1>
+<blockquote>
+<p><strong>权威来源</strong>：LibreCAD 源码 <code>librecad/src/cmd/lc_commandItems.h</code> 中的 <code>g_commandList</code>（GitHub master 分支）
+<strong>整理日期</strong>：2026-10-31
+<strong>说明</strong>：</p>
+<ul>
+<li>表中「缩写」列均为源码中 <code>shortCmdList</code> 定义的短命令（两位字母为主）</li>
+<li>「完整命令」列是源码中 <code>fullCmdList</code> 定义的长命令（原生英文命令）</li>
+<li>命令不区分大小写；输入后按回车/空格执行</li>
+<li>可用 <strong>Tab 键</strong>自动补全：输入部分命令按 Tab，会列出所有候选</li>
+<li>如果某个缩写不生效，说明你的 LibreCAD 版本较旧，直接用<strong>完整命令</strong>即可</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="一图层命令">一、图层命令</h2>
+<table>
+<thead>
+<tr>
+<th>缩写</th>
+<th>完整命令</th>
+<th>中文功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cnly</code></td>
+<td>cnlayer</td>
+<td>新建图层</td>
+</tr>
+<tr>
+<td><code>csly</code></td>
+<td>cslayer</td>
+<td>激活/切换图层</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="二编辑控制--撤销重做">二、编辑控制 / 撤销重做</h2>
+<table>
+<thead>
+<tr>
+<th>缩写</th>
+<th>完整命令</th>
+<th>中文功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ki</code> / <code>k</code></td>
+<td>kill</td>
+<td>结束所有正在执行的操作</td>
+</tr>
+<tr>
+<td><code>un</code> / <code>u</code></td>
+<td>undo</td>
+<td>撤销上一步</td>
+</tr>
+<tr>
+<td><code>rd</code> / <code>r</code></td>
+<td>redo</td>
+<td>重做</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>在命令执行过程中，还可输入 <code>c</code>（close 闭合）或 <code>u</code>（undo 撤销上一段）来控制当前命令的参数输入。</p>
+</blockquote>
+<hr />
+<h2 id="三选择">三、选择</h2>
+<table>
+<thead>
+<tr>
+<th>缩写</th>
+<th>完整命令</th>
+<th>中文功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sa</code></td>
+<td>selectall</td>
+<td>全选（Ctrl+A）</td>
+</tr>
+<tr>
+<td><code>sx</code> / <code>tn</code></td>
+<td>deselectall</td>
+<td>取消全选（等同 Esc）</td>
+</tr>
+<tr>
+<td><code>is</code></td>
+<td>invertselect</td>
+<td>反选</td>
+</tr>
+<tr>
+<td><code>sq</code></td>
+<td>selectquick</td>
+<td>快速选择</td>
+</tr>
+<tr>
+<td><code>smt</code></td>
+<td>smtoggle</td>
+<td>选择模式切换</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="四绘图--直线类">四、绘图 —— 直线类</h2>
+<table>
+<thead>
+<tr>
+<th>缩写</th>
+<th>完整命令</th>
+<th>中文功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>li</code> / <code>l</code></td>
+<td>line / line2p</td>
+<td>两点画线</td>
+</tr>
+<tr>
+<td><code>sli</code> / <code>sl</code></td>
+<td>sline</td>
+<td>蛇形线（连续折线）</td>
+</tr>
+<tr>
+<td><code>slix</code> / <code>slx</code></td>
+<td>slinex</td>
+<td>X 方向蛇形线</td>
+</tr>
+<tr>
+<td><code>sliy</code> / <code>sly</code></td>
+<td>sliney</td>
+<td>Y 方向蛇形线</td>
+</tr>
+<tr>
+<td><code>df</code></td>
+<td>dfast</td>
+<td>快速画线（直接输入长度）</td>
+</tr>
+<tr>
+<td><code>la</code></td>
+<td>lineang</td>
+<td>角度线（指定绝对角度+长度）</td>
+</tr>
+<tr>
+<td><code>aline</code></td>
+<td>angleline</td>
+<td>从已有线画相对角度线</td>
+</tr>
+<tr>
+<td><code>lh</code></td>
+<td>linehor</td>
+<td>水平线</td>
+</tr>
+<tr>
+<td><code>lv</code></td>
+<td>linever</td>
+<td>垂直线</td>
+</tr>
+<tr>
+<td><code>oline</code></td>
+<td>ortline</td>
+<td>从已有线画正交线</td>
+</tr>
+<tr>
+<td><code>p2l</code></td>
+<td>point2line</td>
+<td>从点画线到线（垂足线）</td>
+</tr>
+<tr>
+<td><code>re</code> / <code>rect</code></td>
+<td>linerec</td>
+<td>矩形（对角两点）</td>
+</tr>
+<tr>
+<td><code>re1</code></td>
+<td>rect1</td>
+<td>矩形（1 点 + 宽高）</td>
+</tr>
+<tr>
+<td><code>re2</code></td>
+<td>rect2</td>
+<td>矩形（2 点）</td>
+</tr>
+<tr>
+<td><code>re3</code></td>
+<td>rect3</td>
+<td>矩形（3 点）</td>
+</tr>
+<tr>
+<td><code>sll</code></td>
+<td>slicel</td>
+<td>分割线（定距等分点）</td>
+</tr>
+<tr>
+<td><code>slc</code></td>
+<td>slicec</td>
+<td>分割圆/弧（定距等分点）</td>
+</tr>
+<tr>
+<td><code>st</code></td>
+<td>star</td>
+<td>画星形</td>
+</tr>
+<tr>
+<td><code>cx</code></td>
+<td>cross</td>
+<td>圆心标记（十字中心线）</td>
+</tr>
+<tr>
+<td><code>bb</code></td>
+<td>bbox</td>
+<td>边界框</td>
+</tr>
+<tr>
+<td><code>ml</code></td>
+<td>midline</td>
+<td>中心线</td>
+</tr>
+<tr>
+<td><code>rl</code></td>
+<td>radiant</td>
+<td>透视放射线</td>
+</tr>
+<tr>
+<td><code>lpoints</code></td>
+<td>linepoints</td>
+<td>点列线（沿线布点）</td>
+</tr>
+<tr>
+<td><code>mpoint</code></td>
+<td>midpoint</td>
+<td>中点线</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="五平行线--切线--垂线">五、平行线 / 切线 / 垂线</h2>
+<table>
+<thead>
+<tr>
+<th>缩写</th>
+<th>完整命令</th>
+<th>中文功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pa</code> / <code>ll</code></td>
+<td>parallel / linepar / lineoff</td>
+<td>定距平行线（偏移复制）</td>
+</tr>
+<tr>
+<td><code>lp</code> / <code>ptp</code></td>
+<td>lineparthro</td>
+<td>过点平行线</td>
+</tr>
+<tr>
+<td><code>bi</code> / <code>bisect</code></td>
+<td>linebisect</td>
+<td>角平分线</td>
+</tr>
+<tr>
+<td><code>lt</code> / <code>tanpc</code></td>
+<td>linetancp</td>
+<td>切线：点 → 圆</td>
+</tr>
+<tr>
+<td><code>lc</code></td>
+<td>linetan2c</td>
+<td>切线：圆 → 圆（两圆公切线）</td>
+</tr>
+<tr>
+<td><code>or</code></td>
+<td>linetancper</td>
+<td>切线：切圆 + 垂直于已知线</td>
+</tr>
+<tr>
+<td><code>lo</code> / <code>ortho</code></td>
+<td>lineperp</td>
+<td>垂线（过点垂直于已知线）</td>
+</tr>
+<tr>
+<td><code>lr</code></td>
+<td>linerelang</td>
+<td>相对角度线（与已知线成角+长度）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="六多边形">六、多边形</h2>
+<table>
+<thead>
+<tr>
+<th>缩写</th>
+<th>完整命令</th>
+<th>中文功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pp</code> / <code>polycp</code> / <code>pcp</code></td>
+<td>polygoncencor</td>
+<td>多边形（圆心 + 顶点）</td>
+</tr>
+<tr>
+<td><code>pv</code> / <code>polyct</code></td>
+<td>polygoncentan</td>
+<td>多边形（圆心 + 边切点）</td>
+</tr>
+<tr>
+<td><code>pvv</code></td>
+<td>polygonvv</td>
+<td>多边形（边 - 边方式）</td>
+</tr>
+<tr>
+<td><code>p2</code> / <code>poly2</code></td>
+<td>polygon2v</td>
+<td>多边形（一边两端点）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="七圆类">七、圆类</h2>
+<table>
+<thead>
+<tr>
+<th>缩写</th>
+<th>完整命令</th>
+<th>中文功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ci</code> / <code>c</code></td>
+<td>circle</td>
+<td>圆心 + 圆上点画圆</td>
+</tr>
+<tr>
+<td><code>c2</code> / <code>c2p</code></td>
+<td>circle2p</td>
+<td>两点定直径画圆</td>
+</tr>
+<tr>
+<td><code>cc</code></td>
+<td>circle2pr</td>
+<td>两点 + 半径画圆</td>
+</tr>
+<tr>
+<td><code>c3</code> / <code>c3p</code></td>
+<td>circle3p</td>
+<td>三点画圆</td>
+</tr>
+<tr>
+<td><code>cr</code> / <code>ccr</code></td>
+<td>circlecr</td>
+<td>圆心 + 输入半径画圆</td>
+</tr>
+<tr>
+<td><code>tr</code></td>
+<td>circletan2cp</td>
+<td>切两圆 + 圆心点画圆</td>
+</tr>
+<tr>
+<td><code>td</code></td>
+<td>circletan2p</td>
+<td>切一圆 + 两点定直径画圆</td>
+</tr>
+<tr>
+<td><code>tc</code></td>
+<td>circletan2cr</td>
+<td>切两圆 + 半径画圆</td>
+</tr>
+<tr>
+<td><code>t3</code> / <code>ct3</code> / <code>tan3</code></td>
+<td>circletan3</td>
+<td>切三对象画圆</td>
+</tr>
+<tr>
+<td><code>cba</code></td>
+<td>circlebyarc</td>
+<td>由弧画圆</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="八圆弧--曲线--样条">八、圆弧 / 曲线 / 样条</h2>
+<table>
+<thead>
+<tr>
+<th>缩写</th>
+<th>完整命令</th>
+<th>中文功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ar</code> / <code>a</code></td>
+<td>arc</td>
+<td>圆心 + 起止角度画弧</td>
+</tr>
+<tr>
+<td><code>a3</code></td>
+<td>arc3p</td>
+<td>三点画弧</td>
+</tr>
+<tr>
+<td><code>at</code></td>
+<td>arctan</td>
+<td>切弧（接已知线段端点）</td>
+</tr>
+<tr>
+<td><code>a2r</code></td>
+<td>arc2pr</td>
+<td>两点 + 半径画弧</td>
+</tr>
+<tr>
+<td><code>a2l</code></td>
+<td>arc2pl</td>
+<td>两点 + 弧长画弧</td>
+</tr>
+<tr>
+<td><code>a2h</code></td>
+<td>arc2ph</td>
+<td>两点 + 拱高画弧</td>
+</tr>
+<tr>
+<td><code>a2a</code></td>
+<td>arc2pa</td>
+<td>两点 + 包含角画弧</td>
+</tr>
+<tr>
+<td><code>sf</code> / <code>spl</code></td>
+<td>spline</td>
+<td>样条曲线（控制点方式）</td>
+</tr>
+<tr>
+<td><code>sp</code> / <code>stp</code></td>
+<td>spline2</td>
+<td>样条曲线（通过点方式）</td>
+</tr>
+<tr>
+<td><code>ae</code></td>
+<td>arcellc2ax</td>
+<td>椭圆弧（轴方式）</td>
+</tr>
+<tr>
+<td><code>ae1</code></td>
+<td>arcellc1ax</td>
+<td>椭圆弧（1 点方式）</td>
+</tr>
+<tr>
+<td><code>pl4</code></td>
+<td>parabola4p</td>
+<td>抛物线（4 点）</td>
+</tr>
+<tr>
+<td><code>plfd</code></td>
+<td>parabolafd</td>
+<td>抛物线（焦点 + 准线）</td>
+</tr>
+<tr>
+<td><code>fh</code> / <code>fhl</code></td>
+<td>free</td>
+<td>自由手绘线</td>
+</tr>
+<tr>
+<td><code>du</code></td>
+<td>dual</td>
+<td>双曲线（对偶几何）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="九椭圆">九、椭圆</h2>
+<table>
+<thead>
+<tr>
+<th>缩写</th>
+<th>完整命令</th>
+<th>中文功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ea</code></td>
+<td>ellipsec2p</td>
+<td>椭圆（中心 + 长短轴端点）</td>
+</tr>
+<tr>
+<td><code>ea1</code></td>
+<td>ellipsec1p</td>
+<td>椭圆（1 点方式）</td>
+</tr>
+<tr>
+<td><code>ef</code></td>
+<td>ellipse3p</td>
+<td>椭圆（两焦点 + 圆上一点）</td>
+</tr>
+<tr>
+<td><code>e4</code></td>
+<td>ellipse4p</td>
+<td>椭圆（四点）</td>
+</tr>
+<tr>
+<td><code>e3</code></td>
+<td>ellipsec3p</td>
+<td>椭圆（中心 + 圆上三点）</td>
+</tr>
+<tr>
+<td><code>ei</code> / <code>ie</code></td>
+<td>ellipseinscribed</td>
+<td>椭圆（内接于四边形）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="十多段线polyline">十、多段线（Polyline）</h2>
+<table>
+<thead>
+<tr>
+<th>缩写</th>
+<th>完整命令</th>
+<th>中文功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pl</code></td>
+<td>polyline</td>
+<td>绘制多段线（可含圆弧段）</td>
+</tr>
+<tr>
+<td><code>pi</code></td>
+<td>plineadd</td>
+<td>在多段线上加顶点</td>
+</tr>
+<tr>
+<td><code>pn</code></td>
+<td>plineapp</td>
+<td>向多段线追加新段</td>
+</tr>
+<tr>
+<td><code>pd</code></td>
+<td>plinedel</td>
+<td>删除多段线顶点</td>
+</tr>
+<tr>
+<td><code>pr</code></td>
+<td>plinedeltwn</td>
+<td>删除两顶点之间的段</td>
+</tr>
+<tr>
+<td><code>pt</code></td>
+<td>plinetrm</td>
+<td>修剪多段线（两段延伸相交）</td>
+</tr>
+<tr>
+<td><code>pe</code></td>
+<td>plinepar</td>
+<td>多段线等距偏移</td>
+</tr>
+<tr>
+<td><code>pj</code></td>
+<td>plinejoin</td>
+<td>将分散线段合并为多段线</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="十一标注dimension">十一、标注（Dimension）</h2>
+<blockquote>
+<p><strong>注意</strong>：以下缩写为源码 master 分支定义，旧版本可能不同。若缩写不生效，请直接用完整命令（如 <code>dimaligned</code>）。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>缩写</th>
+<th>完整命令</th>
+<th>中文功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ds</code></td>
+<td>dimaligned</td>
+<td>对齐标注（沿线段方向）</td>
+</tr>
+<tr>
+<td><code>dl</code></td>
+<td>dimlinear</td>
+<td>线性标注（任意角度）</td>
+</tr>
+<tr>
+<td><code>do</code></td>
+<td>dimord</td>
+<td>坐标标注</td>
+</tr>
+<tr>
+<td><code>dor</code></td>
+<td>dimordrebase</td>
+<td>坐标标注重设基点</td>
+</tr>
+<tr>
+<td><code>dh</code></td>
+<td>dimhorizontal</td>
+<td>水平标注</td>
+</tr>
+<tr>
+<td><code>dv</code></td>
+<td>dimvertical</td>
+<td>垂直标注</td>
+</tr>
+<tr>
+<td><code>dr</code></td>
+<td>dimradius / dimradial</td>
+<td>半径标注</td>
+</tr>
+<tr>
+<td><code>dd</code></td>
+<td>dimdiameter / dimdiametric</td>
+<td>直径标注</td>
+</tr>
+<tr>
+<td><code>da</code> / <code>dan</code></td>
+<td>dimangular</td>
+<td>角度标注</td>
+</tr>
+<tr>
+<td><code>ld</code></td>
+<td>dimleader</td>
+<td>引线标注</td>
+</tr>
+<tr>
+<td><code>dg</code></td>
+<td>dimregen</td>
+<td>标注重生成（更新所有标注）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="十二修改modify">十二、修改（Modify）</h2>
+<table>
+<thead>
+<tr>
+<th>缩写</th>
+<th>完整命令</th>
+<th>中文功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mv</code></td>
+<td>modmove</td>
+<td>移动 / 复制（可选保留原对象、多重复制）</td>
+</tr>
+<tr>
+<td><code>ro</code></td>
+<td>modrotate / rotate</td>
+<td>旋转（可选复制）</td>
+</tr>
+<tr>
+<td><code>sz</code></td>
+<td>modscale / scale</td>
+<td>缩放（可选复制）</td>
+</tr>
+<tr>
+<td><code>mi</code></td>
+<td>modmirror / mirror</td>
+<td>镜像（可选保留原对象）</td>
+</tr>
+<tr>
+<td><code>mr</code></td>
+<td>modmovrot</td>
+<td>移动 + 旋转</td>
+</tr>
+<tr>
+<td><code>r2</code></td>
+<td>mod2rot</td>
+<td>双参考旋转</td>
+</tr>
+<tr>
+<td><code>md</code> / <code>rev</code></td>
+<td>modrevert</td>
+<td>反转方向（交换起点终点）</td>
+</tr>
+<tr>
+<td><code>tm</code></td>
+<td>modtrim / trim</td>
+<td>单修剪（剪至边界）</td>
+</tr>
+<tr>
+<td><code>t2</code> / <code>tm2</code></td>
+<td>modtrim2</td>
+<td>双修剪（两线剪至交点）</td>
+</tr>
+<tr>
+<td><code>le</code></td>
+<td>modlengthen</td>
+<td>延伸（按增量长度延长）</td>
+</tr>
+<tr>
+<td><code>o</code> / <code>mo</code> / <code>moff</code></td>
+<td>modoffset / offset</td>
+<td>偏移复制（定距离）</td>
+</tr>
+<tr>
+<td><code>ch</code> / <code>bev</code></td>
+<td>modbevel / bevel / chamfer</td>
+<td>倒角</td>
+</tr>
+<tr>
+<td><code>fi</code></td>
+<td>modfillet / fillet</td>
+<td>圆角</td>
+</tr>
+<tr>
+<td><code>di</code> / <code>div</code></td>
+<td>moddivide / cut</td>
+<td>打断 / 分割</td>
+</tr>
+<tr>
+<td><code>ss</code></td>
+<td>modstretch</td>
+<td>拉伸</td>
+</tr>
+<tr>
+<td><code>mp</code> / <code>prop</code></td>
+<td>modproperties</td>
+<td>修改单个对象属性（图层/颜色/线宽等）</td>
+</tr>
+<tr>
+<td><code>ma</code> / <code>attr</code></td>
+<td>modattr</td>
+<td>修改多个对象公共属性</td>
+</tr>
+<tr>
+<td><code>xt</code></td>
+<td>modexpltext</td>
+<td>文字炸为单个字符</td>
+</tr>
+<tr>
+<td><code>xp</code></td>
+<td>modexplode / explode</td>
+<td>炸开（块/多段线分解）</td>
+</tr>
+<tr>
+<td><code>er</code> / <code>del</code></td>
+<td>moddelete</td>
+<td>删除选中对象（等同 Del 键）</td>
+</tr>
+<tr>
+<td><code>dup</code></td>
+<td>duplicate</td>
+<td>原地复制</td>
+</tr>
+<tr>
+<td><code>al</code> / <code>al1</code> / <code>alr</code></td>
+<td>align / align1 / alignref</td>
+<td>对齐对象</td>
+</tr>
+<tr>
+<td><code>lj</code></td>
+<td>linejoin</td>
+<td>连接断开的线段</td>
+</tr>
+<tr>
+<td><code>bd</code></td>
+<td>breakdivide</td>
+<td>打断或分割对象</td>
+</tr>
+<tr>
+<td><code>gl</code></td>
+<td>gapline</td>
+<td>线段间隙（在指定点断开）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="十三信息查询info">十三、信息查询（Info）</h2>
+<table>
+<thead>
+<tr>
+<th>缩写</th>
+<th>完整命令</th>
+<th>中文功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code> / <code>dist</code> / <code>dpp</code></td>
+<td>infodistance</td>
+<td>两点间距离（含坐标/极坐标）</td>
+</tr>
+<tr>
+<td><code>ii</code> / <code>dep</code></td>
+<td>infodistep</td>
+<td>点到实体最短距离</td>
+</tr>
+<tr>
+<td><code>ia</code> / <code>ang</code></td>
+<td>infoangle</td>
+<td>两线夹角（逆时针）</td>
+</tr>
+<tr>
+<td><code>aa</code></td>
+<td>infoarea</td>
+<td>多边形面积 / 周长</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="十四文字--填充--点">十四、文字 / 填充 / 点</h2>
+<table>
+<thead>
+<tr>
+<th>缩写</th>
+<th>完整命令</th>
+<th>中文功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tx</code> / <code>txt</code></td>
+<td>text</td>
+<td>单行文字</td>
+</tr>
+<tr>
+<td><code>mt</code> / <code>mtxt</code></td>
+<td>mtext</td>
+<td>多行文字</td>
+</tr>
+<tr>
+<td><code>ha</code></td>
+<td>hatch</td>
+<td>图案填充 / 实心填充</td>
+</tr>
+<tr>
+<td><code>po</code></td>
+<td>point</td>
+<td>绘制点</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="十五捕捉snap">十五、捕捉（Snap）</h2>
+<table>
+<thead>
+<tr>
+<th>缩写</th>
+<th>完整命令</th>
+<th>中文功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>so</code> / <code>os</code></td>
+<td>snapfree</td>
+<td>自由捕捉（关闭捕捉）</td>
+</tr>
+<tr>
+<td><code>sc</code></td>
+<td>snapcenter</td>
+<td>圆心捕捉</td>
+</tr>
+<tr>
+<td><code>sd</code></td>
+<td>snapdist</td>
+<td>端点定距捕捉</td>
+</tr>
+<tr>
+<td><code>se</code></td>
+<td>snapend</td>
+<td>端点捕捉</td>
+</tr>
+<tr>
+<td><code>sg</code></td>
+<td>snapgrid</td>
+<td>栅格捕捉</td>
+</tr>
+<tr>
+<td><code>si</code></td>
+<td>snapintersection</td>
+<td>交点捕捉</td>
+</tr>
+<tr>
+<td><code>sm</code></td>
+<td>snapmiddle</td>
+<td>中点捕捉</td>
+</tr>
+<tr>
+<td><code>sn</code> / <code>np</code></td>
+<td>snaponentity</td>
+<td>线上任意点捕捉</td>
+</tr>
+<tr>
+<td><code>smm</code></td>
+<td>snapmiddlemanual</td>
+<td>手动中点捕捉</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="十六方向限制restrict">十六、方向限制（Restrict）</h2>
+<table>
+<thead>
+<tr>
+<th>缩写</th>
+<th>完整命令</th>
+<th>中文功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rn</code></td>
+<td>restrictnothing</td>
+<td>无方向限制</td>
+</tr>
+<tr>
+<td><code>rr</code></td>
+<td>restrictorthogonal</td>
+<td>正交限制（水平/垂直）</td>
+</tr>
+<tr>
+<td><code>rh</code></td>
+<td>restricthorizontal</td>
+<td>仅水平方向</td>
+</tr>
+<tr>
+<td><code>rv</code></td>
+<td>restrictvertical</td>
+<td>仅垂直方向</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="十七视图缩放zoom">十七、视图缩放（Zoom）</h2>
+<table>
+<thead>
+<tr>
+<th>缩写</th>
+<th>完整命令</th>
+<th>中文功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rg</code> / <code>zr</code></td>
+<td>regen / redraw</td>
+<td>重生成 / 重画</td>
+</tr>
+<tr>
+<td><code>zi</code></td>
+<td>zoomin</td>
+<td>放大</td>
+</tr>
+<tr>
+<td><code>zo</code></td>
+<td>zoomout</td>
+<td>缩小</td>
+</tr>
+<tr>
+<td><code>za</code></td>
+<td>zoomauto</td>
+<td>自动缩放（显示全图）</td>
+</tr>
+<tr>
+<td><code>zv</code></td>
+<td>zoomprevious</td>
+<td>缩回到上一个视图</td>
+</tr>
+<tr>
+<td><code>zw</code></td>
+<td>zoomwindow</td>
+<td>窗口缩放</td>
+</tr>
+<tr>
+<td><code>zp</code></td>
+<td>zoompan</td>
+<td>平移</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="十八其他">十八、其他</h2>
+<table>
+<thead>
+<tr>
+<th>缩写</th>
+<th>完整命令</th>
+<th>中文功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rz</code></td>
+<td>setrelativezero</td>
+<td>设置相对零点位置</td>
+</tr>
+<tr>
+<td><code>dp</code></td>
+<td>drawpref</td>
+<td>绘图偏好设置</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="附实用技巧">附：实用技巧</h2>
+<h3>1. 命令不生效怎么办？</h3>
+<ul>
+<li><strong>版本差异</strong>：源码里的缩写是 master 分支最新定义，stable 旧版本可能不同。如果两位缩写不识别，直接输入<strong>完整长命令</strong>（如 <code>dimaligned</code>）一定能用。</li>
+<li><strong>Tab 补全查命令</strong>：输入 <code>dim</code> 然后按 Tab，会列出所有 <code>dim</code> 开头的命令；输入 <code>d</code> 按 Tab，会列出所有 <code>d</code> 开头的命令。这是最可靠的查命令方式。</li>
+<li><strong>中文界面</strong>：如果你的 LibreCAD 界面是中文，命令可能被翻译。但两位字母短命令通常不翻译。</li>
+</ul>
+<h3>2. 命令行激活方式</h3>
+<ul>
+<li>直接输入命令 + 回车/空格</li>
+<li>按 <code>Ctrl+M</code> 唤出命令行</li>
+<li>按 <code>Shift+空格</code> 强制聚焦命令行</li>
+</ul>
+<h3>3. 坐标输入</h3>
+<ul>
+<li>绝对坐标：<code>10,20</code></li>
+<li>相对坐标：<code>@10,20</code> 或 <code>10..20</code>（两个小数点代替逗号，适合小键盘）</li>
+<li>极坐标：<code>@10&lt;45</code>（距离&lt;角度）</li>
+</ul>
+<h3>4. 多命令串联</h3>
+<p>用分号 <code>;</code> 分隔，例如画 10×10 正方形：</p>
+<pre><code>li;0,0;10,0;10,10;0,10;c;k
+</code></pre>
+<h3>5. 自定义别名</h3>
+<p>别名配置文件位置：</p>
+<ul>
+<li><strong>Linux</strong>：<code>~/.local/share/LibreCAD/LibreCAD/librecad.alias</code></li>
+<li><strong>Windows</strong>：<code>C:\Users\&lt;用户名&gt;\AppData\Local\LibreCAD\librecad.alias</code></li>
+<li><strong>macOS</strong>：<code>~/Library/Application Support/LibreCAD/librecad.alias</code></li>
+</ul>
+<p>格式：<code>&lt;别名&gt;&lt;Tab&gt;&lt;原生长命令&gt;</code>，例如：</p>
+<pre><code>myline    line
+</code></pre>
+<h3>6. 内置计算器</h3>
+<p>输入 <code>cal</code> 切换计算器模式，再输入 <code>cal</code> 关闭。支持 <code>sqrt()</code>、<code>sin()</code>、<code>cos()</code>、<code>pi</code> 等。</p>
+
+</div>
+</body>
+</html>
