@@ -48,7 +48,6 @@
   ul, ol { margin: 1em 0; padding-left: 2em; }
   li { margin: 0.3em 0; }
   
-  /* 行内代码 */
   code {
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     background: var(--code-bg);
@@ -65,37 +64,41 @@
   }
   hr { border: none; border-top: 1px solid var(--border); margin: 1.6em 0; }
   
-  /* 代码块容器：紧凑化，严格限制宽度，防止出框 */
-  pre {
+  .code-wrapper {
     position: relative;
+    margin: 1.2em 0;
+    max-width: 100%;
+  }
+  
+  pre {
     background: var(--code-bg);
     border: 1px solid var(--border);
     border-radius: 8px;
-    padding: 12px 16px; /* 适度内边距 */
-    margin: 1.2em 0;
+    padding: 12px 16px;
+    margin: 0; 
     max-width: 100%;
     overflow-x: auto;
     box-sizing: border-box;
-    font-size: 13.5px; /* 固定字号，比之前更小更紧凑 */
+    font-size: 13.5px;
     line-height: 1.6;
-    tab-size: 4; /* 标准 Tab 宽度 */
+    tab-size: 4;
   }
-  /* 内部代码：禁止折行、紧凑字体、消除字符间距 */
+  
   pre code {
     display: block;
     background: none;
     padding: 0;
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-    letter-spacing: 0; /* 消除额外字符间距 */
+    letter-spacing: 0;
     white-space: pre;
     word-break: normal;
     overflow-wrap: normal;
   }
+  
   @media (max-width: 640px) {
     pre { padding: 10px 12px; font-size: 12.5px; }
   }
   
-  /* 复制按钮 */
   .copy-btn {
     position: absolute;
     top: 8px;
@@ -113,7 +116,6 @@
   }
   .copy-btn:hover { color: var(--accent); border-color: var(--accent); }
   
-  /* 表格响应式 */
   table { border-collapse: collapse; width: 100%; margin: 1em 0; overflow-x: auto; display: block; }
   th, td { border: 1px solid var(--border); padding: 6px 12px; text-align: left; }
   th { background: var(--code-bg); }
@@ -124,9 +126,15 @@ document.addEventListener('DOMContentLoaded', function () {
     var code = pre.querySelector('code');
     if (!code) return;
     
+    var wrapper = document.createElement('div');
+    wrapper.className = 'code-wrapper';
+    pre.parentNode.insertBefore(wrapper, pre);
+    wrapper.appendChild(pre);
+    
     var btn = document.createElement('button');
     btn.className = 'copy-btn';
     btn.textContent = '复制';
+    wrapper.appendChild(btn);
     
     btn.addEventListener('click', function () {
       var text = code.innerText;
@@ -154,7 +162,6 @@ document.addEventListener('DOMContentLoaded', function () {
         done();
       }
     });
-    pre.appendChild(btn);
   });
 });
 </script>
@@ -163,7 +170,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <body>
 <div class="container">
 <h1 class="article-title">Termux 环境修改照片文件名</h1>
-<div class="article-meta-date">📅 最后更新：2026年4月13日星期一晚上8点57分</div>
+<div class="article-meta-date">📅 最后更新：2026-04-13</div>
 <p>不知道为啥，手机的Resize me Pro 批量加了时间水印后新的文件名是几位数字，于是想找到一个方法批量重命名，按日期时间命名
 首先在termux 中用pkg install exiftool 命令安装exiftool
 然后用以下sh脚本批量改名，功能包括：递归修改子目录下文件，自动跳过已按日期时间格式命名的文件，自动跳过无exif文件。
