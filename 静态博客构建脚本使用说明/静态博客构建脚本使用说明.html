@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>静态博客构建脚本使用说明</title>
+
+<style>
+  :root {
+    --text: #1f2328;
+    --muted: #59636e;
+    --bg: #ffffff;
+    --code-bg: #f6f8fa;
+    --border: #d0d7de;
+    --accent: #0969da;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.75;
+  }
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+  }
+  @media (max-width: 640px) {
+    .container { padding: 0 14px 40px; font-size: 15px; }
+  }
+  h1.article-title {
+    font-size: 1.8em;
+    font-weight: 800;
+    margin-top: 1em;
+    margin-bottom: 0.2em;
+    word-wrap: break-word;
+  }
+  h2, h3, h4, h5 { line-height: 1.35; margin-top: 1.8em; word-wrap: break-word; }
+  h2 { font-size: 1.5em; border-bottom: 1px solid var(--border); padding-bottom: .3em; }
+  h3 { font-size: 1.3em; }
+  a { color: var(--accent); text-decoration: none; word-break: break-all; }
+  a:hover { text-decoration: underline; }
+  img { max-width: 100%; height: auto; border-radius: 8px; margin: 12px 0; display: block; }
+  p { margin: 1em 0; word-wrap: break-word; }
+  ul, ol { margin: 1em 0; padding-left: 2em; }
+  li { margin: 0.3em 0; }
+  
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    background: var(--code-bg);
+    padding: 0.15em 0.35em;
+    border-radius: 4px;
+    font-size: 0.9em;
+    word-break: break-all;
+  }
+  
+  .article-meta-date {
+    color: var(--muted);
+    font-size: 0.92em;
+    margin-bottom: 2em;
+  }
+  hr { border: none; border-top: 1px solid var(--border); margin: 1.6em 0; }
+  
+  .code-wrapper {
+    position: relative;
+    margin: 1.2em 0;
+    max-width: 100%;
+  }
+  
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 0; 
+    max-width: 100%;
+    overflow-x: auto;
+    box-sizing: border-box;
+    font-size: 13.5px;
+    line-height: 1.6;
+    tab-size: 4;
+  }
+  
+  pre code {
+    display: block;
+    background: none;
+    padding: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    letter-spacing: 0;
+    white-space: pre;
+    word-break: normal;
+    overflow-wrap: normal;
+  }
+  
+  @media (max-width: 640px) {
+    pre { padding: 10px 12px; font-size: 12.5px; }
+  }
+  
+  .copy-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-size: 12px;
+    color: var(--muted);
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 8px;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .copy-btn:hover { color: var(--accent); border-color: var(--accent); }
+  
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; overflow-x: auto; display: block; }
+  th, td { border: 1px solid var(--border); padding: 6px 12px; text-align: left; }
+  th { background: var(--code-bg); }
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('pre').forEach(function (pre) {
+    var code = pre.querySelector('code');
+    if (!code) return;
+    
+    var wrapper = document.createElement('div');
+    wrapper.className = 'code-wrapper';
+    pre.parentNode.insertBefore(wrapper, pre);
+    wrapper.appendChild(pre);
+    
+    var btn = document.createElement('button');
+    btn.className = 'copy-btn';
+    btn.textContent = '复制';
+    wrapper.appendChild(btn);
+    
+    btn.addEventListener('click', function () {
+      var text = code.innerText;
+      function done() {
+        btn.textContent = '已复制';
+        btn.style.color = '#0969da';
+        setTimeout(function(){ btn.textContent = '复制'; btn.style.color = ''; }, 1500);
+      }
+      
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else {
+        fallback();
+      }
+      
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'absolute';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) { console.error(e); }
+        document.body.removeChild(ta);
+        done();
+      }
+    });
+  });
+});
+</script>
+
+</head>
+<body>
+<div class="container">
+<h1 class="article-title">静态博客构建脚本使用说明</h1>
+<div class="article-meta-date">📅 最后更新：2026-12-06</div>
+<h1 id="静态博客构建脚本使用说明">静态博客构建脚本使用说明</h1>
+<p>这是一个专为 Obsidian 用户打造的静态网页构建脚本。它将你的 Markdown 文章批量转换为精美的 HTML 网页，适合发布到 GitHub Pages 等静态托管平台。</p>
+<p>脚本基于成熟的 <code>markdown-it-py</code> 解析器，支持响应式排版、代码块一键复制、Obsidian 双链自动转换、附件自动平铺等强大功能。</p>
+<hr />
+<h2 id="一-环境依赖准备">一、 环境依赖准备</h2>
+<p>在运行脚本前，请确保你的系统安装了 Python 3 环境，并安装以下依赖库。</p>
+<p><strong>如果你使用的是 Debian/Ubuntu 系统（推荐使用 apt）：</strong></p>
+<pre><code class="language-bash">sudo apt update
+sudo apt install python3-markdown-it python3-mdit-py-plugins python3-yaml
+</code></pre>
+<p><strong>如果你使用的是其他系统（或者有独立 Python 环境）：</strong></p>
+<pre><code class="language-bash">pip install markdown-it-py mdit-py-plugins pyyaml
+</code></pre>
+<hr />
+<h2 id="二-目录结构与规范">二、 目录结构与规范</h2>
+<p>脚本的核心逻辑是：<strong>“一个文件夹 = 一篇文章”</strong>。</p>
+<ol>
+<li><strong>文章目录</strong>：在脚本所在的根目录下，每个子文件夹代表一篇文章（例如 <code>Termux 环境修改照片文件名/</code>）。</li>
+<li><strong>主文件</strong>：文件夹内必须包含至少一个 <code>.md</code> 文件。如果存在多个，脚本会<strong>优先读取 <code>index.md</code></strong> 作为文章正文。</li>
+<li><strong>附件与图片</strong>：你的图片、脚本等附件可以放在文件夹的任意位置（比如 Obsidian 习惯生成的 <code>fujian/</code> 子目录下）。</li>
+<li><strong>纯 HTML 文件夹</strong>：如果某个子文件夹里没有 <code>.md</code> 文件，但有 <code>.html</code> 文件，脚本会将整个文件夹原封不动地复制到输出目录，并将其加入首页列表。</li>
+<li><strong>特殊文件</strong>：根目录下的 <code>CNAME</code>（自定义域名）和 <code>.nojekyll</code>（禁用 GitHub Jekyll 构建）会被自动复制到输出目录。</li>
+</ol>
+<hr />
+<h2 id="三-运行命令与参数说明">三、 运行命令与参数说明</h2>
+<p>脚本提供了两种运行模式，请在终端（如 Termux 或 Debian 终端）中执行。</p>
+<h3>1. 默认模式（增量构建）</h3>
+<pre><code class="language-bash">python3 buildbymarkdownit-notime.py
+</code></pre>
+<ul>
+<li><strong>效果</strong>：脚本会智能比对。如果发现某篇文章的 HTML 已经在 <code>out</code> 目录中生成过，就会直接跳过（终端会提示 <code>⏭️ 跳过已存在：xxx</code>），只构建新增的文章。</li>
+<li><strong>适用场景</strong>：平时写新文章、或者只修改了部分文章内容时使用，<strong>速度极快</strong>。</li>
+</ul>
+<h3>2. <code>--full</code> 参数（全量构建）</h3>
+<pre><code class="language-bash">python3 buildbymarkdownit-notime.py --full
+</code></pre>
+<ul>
+<li><strong>效果</strong>：无视 <code>out</code> 目录中已有的旧文件，强制将所有文章全部重新渲染一遍。</li>
+<li><strong>适用场景</strong>：当你修改了网页的通用样式（比如字体、颜色），需要让所有旧文章都应用新样式时使用。</li>
+<li><strong>注意</strong>：脚本<strong>绝对不会</strong>清空或删除 <code>out</code> 目录里的任何内容，只会覆盖同名文件，你可以放心使用。</li>
+</ul>
+<hr />
+<h2 id="四-核心功能特性详解">四、 核心功能特性详解</h2>
+<ol>
+<li><strong>Front Matter 智能提取</strong>
+脚本会自动识别文章开头的 YAML 信息（如 <code>created</code>、<code>modified</code>）。无论是 <code>2026年11月15日</code> 还是标准时间格式，都会统一精简为 <code>YYYY-MM-DD</code> 显示在文章标题下方，并用于首页排序。</li>
+<li><strong>Obsidian 双链智能转换</strong>
+<ul>
+<li><code>![[xxx.png]]</code>：自动识别为图片并渲染。</li>
+<li><code>[[xxx.sh]]</code> 或 <code>![[xxx.sh]]</code>：自动识别为附件，生成可点击的下载/查看超链接。</li>
+<li>代码块保护：代码块（如 <code>if [[ ... ]]</code>）里的双链语法不会被误伤打乱。</li>
+</ul>
+</li>
+<li><strong>附件自动平铺与防冲突</strong>
+无论你的图片放在 <code>fujian/</code> 还是其他子目录里，最终都会被<strong>拉平复制</strong>到与 HTML 文件同级的目录，并在网页中自动修正链接。
+<ul>
+<li><strong>安全机制</strong>：如果遇到同名文件，脚本会自动在文件名后加上 <code>_1</code>、<code>_2</code> 等序号，并在终端打印 <code>⚠️ 附件重名冲突</code> 提示，绝不会静默覆盖。</li>
+</ul>
+</li>
+<li><strong>网页阅读体验优化</strong>
+<ul>
+<li><strong>代码块防出框</strong>：在手机端左右滑动代码时，代码不会超出边框。</li>
+<li><strong>一键复制</strong>：代码块右上角提供“复制”按钮，位置固定，不会随代码滑动而跑偏。</li>
+<li><strong>响应式排版</strong>：完美适配电脑端和手机端，首页自动生成卡片式文章列表。</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="五-输出结果">五、 输出结果</h2>
+<p>构建完成后，所有的内容都会输出到根目录下的 <strong><code>out</code> 文件夹</strong> 中。</p>
+<ul>
+<li>打开 <code>out/index.html</code> 即可在本地预览首页。</li>
+<li>将 <code>out</code> 文件夹里的所有内容推送到 GitHub 仓库，即可完成部署。</li>
+</ul>
+<p>以下为deepseek编写的脚本，使用了markdown-it-py库</p>
+<p><a href="buildbymarkdownit-notime.py">buildbymarkdownit-notime.py</a></p>
+
+</div>
+</body>
+</html>
