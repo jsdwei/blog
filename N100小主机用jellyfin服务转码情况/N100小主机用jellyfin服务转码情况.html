@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>N100小主机用jellyfin服务转码情况</title>
+
+<style>
+  :root {
+    --text: #1f2328;
+    --muted: #59636e;
+    --bg: #ffffff;
+    --code-bg: #f6f8fa;
+    --border: #d0d7de;
+    --accent: #0969da;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.75;
+  }
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+  }
+  @media (max-width: 640px) {
+    .container { padding: 0 14px 40px; font-size: 15px; }
+  }
+  h1.article-title {
+    font-size: 1.8em;
+    font-weight: 800;
+    margin-top: 1em;
+    margin-bottom: 0.2em;
+    word-wrap: break-word;
+  }
+  h2, h3, h4, h5 { line-height: 1.35; margin-top: 1.8em; word-wrap: break-word; }
+  h2 { font-size: 1.5em; border-bottom: 1px solid var(--border); padding-bottom: .3em; }
+  h3 { font-size: 1.3em; }
+  a { color: var(--accent); text-decoration: none; word-break: break-all; }
+  a:hover { text-decoration: underline; }
+  img { max-width: 100%; height: auto; border-radius: 8px; margin: 12px 0; display: block; }
+  p { margin: 1em 0; word-wrap: break-word; }
+  ul, ol { margin: 1em 0; padding-left: 2em; }
+  li { margin: 0.3em 0; }
+  
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    background: var(--code-bg);
+    padding: 0.15em 0.35em;
+    border-radius: 4px;
+    font-size: 0.9em;
+    word-break: break-all;
+  }
+  
+  .article-meta-date {
+    color: var(--muted);
+    font-size: 0.92em;
+    margin-bottom: 2em;
+  }
+  hr { border: none; border-top: 1px solid var(--border); margin: 1.6em 0; }
+  
+  .code-wrapper {
+    position: relative;
+    margin: 1.2em 0;
+    max-width: 100%;
+  }
+  
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 0; 
+    max-width: 100%;
+    overflow-x: auto;
+    box-sizing: border-box;
+    font-size: 13.5px;
+    line-height: 1.6;
+    tab-size: 4;
+  }
+  
+  pre code {
+    display: block;
+    background: none;
+    padding: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    letter-spacing: 0;
+    white-space: pre;
+    word-break: normal;
+    overflow-wrap: normal;
+  }
+  
+  @media (max-width: 640px) {
+    pre { padding: 10px 12px; font-size: 12.5px; }
+  }
+  
+  .copy-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-size: 12px;
+    color: var(--muted);
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 8px;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .copy-btn:hover { color: var(--accent); border-color: var(--accent); }
+  
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; overflow-x: auto; display: block; }
+  th, td { border: 1px solid var(--border); padding: 6px 12px; text-align: left; }
+  th { background: var(--code-bg); }
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('pre').forEach(function (pre) {
+    var code = pre.querySelector('code');
+    if (!code) return;
+    
+    var wrapper = document.createElement('div');
+    wrapper.className = 'code-wrapper';
+    pre.parentNode.insertBefore(wrapper, pre);
+    wrapper.appendChild(pre);
+    
+    var btn = document.createElement('button');
+    btn.className = 'copy-btn';
+    btn.textContent = '复制';
+    wrapper.appendChild(btn);
+    
+    btn.addEventListener('click', function () {
+      var text = code.innerText;
+      function done() {
+        btn.textContent = '已复制';
+        btn.style.color = '#0969da';
+        setTimeout(function(){ btn.textContent = '复制'; btn.style.color = ''; }, 1500);
+      }
+      
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else {
+        fallback();
+      }
+      
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'absolute';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) { console.error(e); }
+        document.body.removeChild(ta);
+        done();
+      }
+    });
+  });
+});
+</script>
+
+</head>
+<body>
+<div class="container">
+<h1 class="article-title">N100小主机用jellyfin服务转码情况</h1>
+<div class="article-meta-date">📅 最后更新：2026-07-19</div>
+<p>视频信息如下
+<img src="N100%E5%B0%8F%E4%B8%BB%E6%9C%BA%E7%94%A8jellyfin%E6%9C%8D%E5%8A%A1%E8%BD%AC%E7%A0%81%E6%83%85%E5%86%B5-1784425184602.png" alt="N100小主机用jellyfin服务转码情况-1784425184602.png" />
+jellyfin客户端设置为网页播放器时，会触发服务端转码，这时查看cpu占用情况
+<img src="N100%E5%B0%8F%E4%B8%BB%E6%9C%BA%E7%94%A8jellyfin%E6%9C%8D%E5%8A%A1%E8%BD%AC%E7%A0%81%E6%83%85%E5%86%B5-1784425308594.png" alt="N100小主机用jellyfin服务转码情况-1784425308594.png" />
+如果jellyfin客户端播放器设置为外部播放器，cpu占用情况如下</p>
+<p><img src="N100%E5%B0%8F%E4%B8%BB%E6%9C%BA%E7%94%A8jellyfin%E6%9C%8D%E5%8A%A1%E8%BD%AC%E7%A0%81%E6%83%85%E5%86%B5-1784425263795.png" alt="N100小主机用jellyfin服务转码情况-1784425263795.png" /></p>
+
+</div>
+</body>
+</html>
